@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>손품협회 · 수도권 랜선 임장 클럽</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{--bg:#0d0d11;--panel:#15151b;--panel2:#1c1c24;--line:#2a2a35;--text:#f2f2f5;--sub:#9a9aab;--dim:#6b6b7b;--accent:#ff4d5e;--accent2:#ff8a65;--good:#3ddc97;--mid:#ffc94d;--bad:#ff5c6c;--violet:#8b7cf0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--text);font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:15px;line-height:1.55}
+button{font-family:inherit;cursor:pointer;border:none}
+input,textarea{font-family:inherit}
+a{color:inherit}
+.app{display:flex;min-height:100vh}
+.side{width:236px;flex-shrink:0;background:var(--panel);border-right:1px solid var(--line);padding:22px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
+.logo{display:flex;align-items:center;gap:10px;padding:0 8px 22px;cursor:pointer}
+.logo-mark{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-size:19px}
+.logo-text b{display:block;font-size:18px;letter-spacing:-.5px}
+.logo-text span{font-size:11px;color:var(--sub)}
+.nav{display:flex;flex-direction:column;gap:3px}
+.nav button{display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:10px;background:none;color:var(--sub);font-size:14.5px;font-weight:500;text-align:left}
+.nav button:hover{background:var(--panel2);color:var(--text)}
+.nav button.on{background:var(--panel2);color:var(--text);font-weight:700}
+.nav button.on svg{color:var(--accent)}
+.nav svg{width:19px;height:19px;flex-shrink:0}
+.side-me{margin-top:auto;background:var(--panel2);border-radius:12px;padding:12px;display:flex;gap:10px;align-items:center;cursor:pointer}
+.tb{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-weight:800;font-size:13px;color:#fff;flex-shrink:0}
+.side-me small{display:block;color:var(--sub);font-size:11.5px}
+.side-me b{font-size:13.5px}
+.main{flex:1;min-width:0;padding:26px 32px 90px;max-width:1180px}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;gap:12px}
+.topbar h1{font-size:22px;letter-spacing:-.6px}
+.pill{display:inline-flex;align-items:center;gap:6px;background:var(--panel2);border:1px solid var(--line);padding:7px 12px;border-radius:99px;font-size:13px;color:var(--sub);white-space:nowrap}
+.pill b{color:var(--text)}
+.view{display:none;animation:fade .25s ease}
+.view.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+.grid2{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
+.mt{margin-top:16px}
+.label{font-size:12px;color:var(--sub);font-weight:600}
+.sec-title{font-size:17px;font-weight:800;letter-spacing:-.4px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.sec-title .bar{width:4px;height:16px;background:var(--accent);border-radius:2px}
+.sec-title .more{margin-left:auto;font-size:12.5px;color:var(--sub);font-weight:600;cursor:pointer}
+.btn{padding:12px 18px;border-radius:12px;font-weight:700;font-size:14.5px;background:var(--accent);color:#fff}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:#ffffff12;color:var(--text);border:1px solid #ffffff22}
+.btn.sm{padding:8px 12px;font-size:13px;border-radius:9px}
+.btn:disabled{background:#3a3a46;color:#777;cursor:not-allowed}
+
+.hero{position:relative;overflow:hidden;border-radius:18px;padding:26px;background:radial-gradient(120% 140% at 100% 0%,#3a1630 0%,#1a1220 45%,#141019 100%);border:1px solid #33202c}
+.hero .tag{display:inline-block;border:1px solid #ff4d5e66;color:#ff8a95;padding:4px 11px;border-radius:99px;font-size:12px;font-weight:600}
+.hero h2{font-size:28px;line-height:1.25;letter-spacing:-1px;margin:12px 0 6px}
+.hero h2 em{font-style:normal;color:var(--accent)}
+.hero p{color:#c9c2d0;font-size:14px}
+.course{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.ccard{background:#0008;border:1px solid #ffffff18;border-radius:14px;overflow:hidden;cursor:pointer;position:relative}
+.ccard img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.ccard .in{padding:10px 12px}
+.ccard b{display:block;font-size:14px}
+.ccard small{color:var(--sub);font-size:12px}
+.ccard .no{position:absolute;top:8px;left:8px;background:var(--accent);color:#fff;font-weight:800;font-size:12px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center}
+.ccard .done{position:absolute;top:8px;right:8px;background:var(--good);color:#111;font-weight:800;font-size:11px;padding:3px 8px;border-radius:99px}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.stat{background:var(--panel2);border-radius:12px;padding:13px 14px}
+.stat b{display:block;font-size:21px;letter-spacing:-.5px;margin-top:2px}
+.progress{height:8px;background:#26262f;border-radius:99px;overflow:hidden}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--violet),var(--accent));border-radius:99px;transition:width .6s}
+
+.vgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.vcard{cursor:pointer}
+.vcard .th{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:16/9;background:#222}
+.vcard img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s}
+.vcard:hover img{transform:scale(1.04)}
+.vcard .len{position:absolute;right:6px;bottom:6px;background:#000c;color:#fff;font-size:11.5px;font-weight:700;padding:2px 6px;border-radius:5px}
+.vcard .seen{position:absolute;left:6px;top:6px;background:var(--good);color:#111;font-size:11px;font-weight:800;padding:2px 7px;border-radius:99px}
+.vcard .t{font-size:13.5px;font-weight:600;margin-top:8px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.vcard .m{font-size:12px;color:var(--sub);margin-top:3px}
+.vcard .cx{font-size:11.5px;color:var(--accent2);font-weight:700;margin-top:2px}
+
+.region-bars .row{display:grid;grid-template-columns:44px 1fr 64px;gap:10px;align-items:center;margin-bottom:10px;font-size:13.5px}
+
+/* list */
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.search{flex:1;min-width:200px;background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:11px 13px;font-size:14.5px;outline:none}
+.search:focus{border-color:var(--accent)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{padding:7px 13px;border-radius:99px;background:var(--panel2);color:var(--sub);border:1px solid var(--line);font-size:13px;font-weight:600}
+.chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.cx-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;transition:border-color .15s}
+.cx-card:hover{border-color:#ff4d5e88}
+.cx-card .th{position:relative;aspect-ratio:16/8;background:#222}
+.cx-card img{width:100%;height:100%;object-fit:cover;display:block;opacity:.85}
+.cx-card .stamp{position:absolute;right:10px;top:10px;width:54px;height:54px;border-radius:50%;border:3px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-size:11px;font-weight:900;transform:rotate(-14deg);background:#0d0d11cc;line-height:1.1;text-align:center}
+.cx-card .stamp.field{border-color:var(--good);color:var(--good)}
+.cx-card .in{padding:12px 14px}
+.cx-card b{font-size:15px}
+.cx-card .loc{font-size:12px;color:var(--sub)}
+.cx-card .row{display:flex;justify-content:space-between;font-size:12.5px;color:var(--sub);margin-top:8px}
+.cx-card .row strong{color:var(--text)}
+
+/* detail */
+.dhead{display:flex;justify-content:space-between;gap:16px;align-items:flex-end;flex-wrap:wrap}
+.dhead h2{font-size:28px;letter-spacing:-1px}
+.dhead .loc{color:var(--sub);font-size:14px}
+.badges-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.tag2{font-size:12px;background:var(--panel2);border:1px solid var(--line);padding:5px 10px;border-radius:8px;color:#cfcfda}
+.tag2.red{border-color:#ff4d5e66;color:#ff8a95}
+.tag2.green{border-color:#3ddc9766;color:var(--good)}
+.chart{width:100%;height:200px}
+table.tr{width:100%;border-collapse:collapse;font-size:13.5px}
+table.tr td,table.tr th{padding:9px 6px;border-bottom:1px solid var(--line);text-align:left}
+table.tr th{color:var(--sub);font-weight:600;font-size:12px}
+.right{text-align:right!important}
+.guess-box input[type=range]{width:100%;accent-color:var(--accent);margin:12px 0 8px}
+.guess-val{font-size:30px;font-weight:900;letter-spacing:-1px;text-align:center}
+.lock{background:var(--panel2);border:1px dashed var(--line);border-radius:12px;padding:22px;text-align:center;color:var(--sub);font-size:14px}
+.vote{display:flex;gap:8px}
+.vote button{flex:1;padding:12px;border-radius:11px;background:var(--panel2);color:var(--text);border:1px solid var(--line);font-weight:700;font-size:14px}
+.vote button.on{background:var(--accent);border-color:var(--accent)}
+.vote button.on.no{background:#4a4a5a;border-color:#4a4a5a}
+textarea.memo{width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:10px 12px;font-size:14px;resize:vertical;min-height:62px;outline:none;margin-top:10px}
+
+/* modal */
+.modal-bg{position:fixed;inset:0;background:#000d;display:none;place-items:center;z-index:1000;padding:16px}
+.modal-bg.on{display:grid}
+.player{width:100%;max-width:960px}
+.player .frame{position:relative;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.player .bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+.player .ti{font-weight:700;font-size:15px;flex:1;min-width:200px}
+.player .ti small{display:block;color:var(--sub);font-weight:500;font-size:12.5px}
+.timer{font-variant-numeric:tabular-nums;color:var(--mid);font-weight:800}
+.hint{color:var(--dim);font-size:12px;margin-top:8px}
+.modal{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;width:100%;max-width:400px}
+.modal h3{font-size:20px;margin-bottom:6px}
+.modal p{color:var(--sub);font-size:13.5px;margin-bottom:14px}
+.modal input{width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:12px;font-size:15px;margin-bottom:12px;outline:none}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(20px);background:#fff;color:#111;padding:11px 18px;border-radius:99px;font-weight:700;font-size:14px;opacity:0;transition:.25s;z-index:1100;pointer-events:none}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+#map{height:calc(100vh - 190px);min-height:420px;border-radius:16px;border:1px solid var(--line)}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#1c1c24;color:#f2f2f5}
+.leaflet-popup-content b{font-size:14px}
+.legend{display:flex;gap:14px;font-size:12.5px;color:var(--sub);margin-bottom:10px;flex-wrap:wrap}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+
+.ladder{display:flex;align-items:flex-end;gap:7px;height:240px}
+.step{flex:1;border-radius:10px 10px 4px 4px;color:#fff;display:flex;flex-direction:column;align-items:center;text-align:center;padding:9px 3px;position:relative;font-size:11px}
+.step b{font-size:12.5px;margin:3px 0 1px;line-height:1.2}
+.step .n{width:21px;height:21px;border-radius:50%;background:#ffffff2a;display:grid;place-items:center;font-weight:800;font-size:11px}
+.step.me{outline:2px solid #fff;outline-offset:2px}
+.step.me::after{content:"나";position:absolute;top:-25px;background:#fff;color:#111;font-weight:800;font-size:11px;padding:2px 8px;border-radius:99px}
+.bdg{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.bd{background:var(--panel2);border-radius:12px;padding:13px;text-align:center;opacity:.35;filter:grayscale(1)}
+.bd.got{opacity:1;filter:none;border:1px solid #ff4d5e44}
+.bd .ic{font-size:26px}
+.bd b{display:block;font-size:13px;margin-top:3px}
+.bd small{color:var(--sub);font-size:11.5px}
+
+/* worldcup */
+.wc{display:grid;grid-template-columns:1fr 60px 1fr;gap:14px;align-items:center}
+.wc .vs{font-size:28px;font-weight:900;color:var(--accent);text-align:center}
+.wc-card{background:var(--panel);border:2px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;transition:.15s}
+.wc-card:hover{border-color:var(--accent);transform:translateY(-3px)}
+.wc-card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.wc-card .in{padding:14px}
+.wc-card b{font-size:19px;letter-spacing:-.5px}
+.wc-card .m{color:var(--sub);font-size:13px;margin-top:4px}
+.rank-row{display:grid;grid-template-columns:40px 1fr 100px 100px;align-items:center;padding:11px 8px;border-bottom:1px solid var(--line);font-size:14px}
+.rank-row.me{background:#ff4d5e14;border-radius:10px}
+.empty{color:var(--sub);text-align:center;padding:26px 0;font-size:14px}
+.bottom-nav{display:none}
+@media (max-width:900px){
+  .side{display:none}
+  .main{padding:16px 14px 96px}
+  .grid2,.course,.wc{grid-template-columns:1fr}
+  .wc .vs{font-size:20px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .vgrid{grid-template-columns:repeat(2,1fr)}
+  .cgrid{grid-template-columns:1fr}
+  .bdg{grid-template-columns:repeat(2,1fr)}
+  .ladder{height:200px;gap:3px}.step{font-size:9px}.step b{font-size:10px}
+  .hero h2{font-size:23px}
+  #map{height:calc(100vh - 230px)}
+  .rank-row{grid-template-columns:34px 1fr 70px 70px;font-size:13px}
+  .bottom-nav{display:flex;position:fixed;left:0;right:0;bottom:0;background:var(--panel);border-top:1px solid var(--line);z-index:900;padding:6px 2px calc(6px + env(safe-area-inset-bottom))}
+  .bottom-nav button{flex:1;background:none;color:var(--dim);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;padding:5px 0}
+  .bottom-nav button.on{color:var(--accent)}
+  .bottom-nav svg{width:21px;height:21px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="logo" data-go="home"><div class="logo-mark">🏠</div><div class="logo-text"><b>손품협회</b><span>수도권 랜선 임장 클럽</span></div></div>
+    <nav class="nav" id="sideNav"></nav>
+    <div class="side-me" data-go="me" id="sideMe"></div>
+  </aside>
+  <main class="main">
+    <div class="topbar">
+      <h1 id="pageTitle">홈</h1>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end">
+        <span class="pill">🔥 <b id="pStreak">0</b>일</span>
+        <span class="pill">도장 <b id="pStamp">0</b></span>
+        <span class="pill">XP <b id="pXp">0</b></span>
+      </div>
+    </div>
+
+    <section class="view" id="v-home">
+      <div class="hero">
+        <span class="tag" id="courseTag">오늘의 랜선 임장 코스</span>
+        <h2 id="courseTitle"></h2>
+        <p id="courseDesc"></p>
+        <div class="course" id="course"></div>
+      </div>
+      <div class="stats mt" id="homeStats"></div>
+      <div class="grid2 mt">
+        <div class="card">
+          <div class="sec-title"><span class="bar"></span>새로 올라온 임장 영상<span class="more" data-go="videos">전체 보기 ›</span></div>
+          <div class="vgrid" id="homeNew" style="grid-template-columns:repeat(2,1fr)"></div>
+        </div>
+        <div>
+          <div class="card">
+            <div class="sec-title"><span class="bar"></span>수도권 정복 현황</div>
+            <div class="region-bars" id="homeRegion"></div>
+          </div>
+          <div class="card mt" id="homeTier"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="v-map">
+      <div class="legend"><span><i style="background:#8b7cf0"></i>영상 있는 단지</span><span><i style="background:#7a7a8c"></i>실거래만 있는 단지</span><span><i style="background:#ff4d5e"></i>랜선 임장 완료</span><span><i style="background:#3ddc97"></i>현장 임장 인증</span></div>
+      <div id="map"></div>
+    </section>
+
+    <section class="view" id="v-list">
+      <div class="toolbar">
+        <input class="search" id="q" placeholder="단지명, 동네로 찾기 (예: 잠실, 송도, 과천)">
+        <div class="chips" id="regionChips"></div>
+      </div>
+      <div class="toolbar"><select id="sgg" class="search" style="flex:0 0 220px;min-width:0"></select><div class="chips" id="sortChips"></div></div><p class="hint" id="listCount" style="margin:-4px 0 12px"></p>
+      <div class="cgrid" id="cxList"></div><div style="text-align:center;margin-top:16px"><button class="btn ghost" id="moreBtn">더 보기</button></div>
+    </section>
+
+    <section class="view" id="v-detail"><div id="detail"></div></section>
+
+    <section class="view" id="v-videos">
+      <div class="toolbar"><div class="chips" id="vChips"></div></div>
+      <div class="vgrid" id="allVideos"></div>
+    </section>
+
+    <section class="view" id="v-cup"><div id="cup"></div></section>
+
+    <section class="view" id="v-rank">
+      <div class="card">
+        <div class="chips" id="rankTabs" style="margin-bottom:12px"></div>
+        <div id="rankList"></div>
+        <p class="hint">※ 다른 회원 순위는 화면 구성을 보여 주는 데모 데이터예요. 서버를 붙이면 실제 회원 순위로 바뀝니다.</p>
+      </div>
+    </section>
+
+    <section class="view" id="v-me">
+      <div class="card">
+        <div class="sec-title"><span class="bar"></span>손품협회 등급 8단계</div>
+        <div class="ladder" id="ladder" style="margin-top:30px"></div>
+      </div>
+      <div class="card mt"><div class="sec-title"><span class="bar"></span>업적 배지</div><div class="bdg" id="badges"></div></div>
+      <div class="card mt"><div class="sec-title"><span class="bar"></span>나의 임장 일지</div><div id="journal"></div></div>
+      <div class="card mt">
+        <div class="sec-title"><span class="bar"></span>데이터 안내</div>
+        <p style="color:#c8c8d4;font-size:13.5px;margin-bottom:8px">실거래가는 국토교통부 실거래가 공개시스템의 아파트 매매 신고(계약일 기준 최근 1년, 해제 거래 제외)이고, 법적 효력이 없는 참고용 자료예요. 영상은 유튜브에 공개된 임장·단지 리뷰 영상을 단지별로 모은 것으로, 저작권은 각 채널에 있어요.</p>
+        <p id="dataMeta" style="color:var(--sub);font-size:12.5px"></p>
+        <button class="btn ghost sm mt" id="resetBtn">내 기록 초기화</button>
+      </div>
+    </section>
+  </main>
+</div>
+<nav class="bottom-nav" id="bottomNav"></nav>
+
+<div class="modal-bg" id="playerBg">
+  <div class="player">
+    <div class="frame" id="frame"></div>
+    <div class="bar">
+      <div class="ti" id="pTitle"></div>
+      <span class="timer" id="pTimer">00:00</span>
+      <a class="btn ghost sm" id="pYt" target="_blank" rel="noopener">유튜브에서 보기</a>
+      <button class="btn sm" id="pDone">다 봤어요 ✓</button>
+      <button class="btn ghost sm" id="pClose">닫기</button>
+    </div>
+    <p class="hint">창을 열어 둔 시간만큼 시청 시간이 쌓여요. 재생이 안 되면 「유튜브에서 보기」로 보고 돌아와 「다 봤어요」를 눌러 주세요.</p>
+  </div>
+</div>
+<div class="modal-bg" id="nickBg">
+  <div class="modal">
+    <h3>손품협회에 오신 걸 환영해요</h3>
+    <p>협회에서 쓸 닉네임을 정해 주세요. 랭킹과 임장 일지에 표시돼요.</p>
+    <input id="nickIn" maxlength="12" placeholder="예: 송도 손품러">
+    <button class="btn" style="width:100%" id="nickOk">입회하기</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+/* ▼ 카카오 지도 앱 키(JavaScript 키)를 따옴표 안에 넣으세요. 비워 두면 오픈스트리트맵(한글 지명)으로 보여요. */
+window.KAKAO_KEY = 'd453822cb7cb33406a188d8890eb0bf3';
+</script>
+<script src="data.js"></script>
+<script>
+/* ===== 데이터 ===== */
+const D = window.IMJANG || {complexes:'',videos:'',geo:'',updated:''};
+const CX = D.complexes.trim().split('\n').map((l,i)=>{ const c=l.split('|');
+  return {id:i,name:c[0],sido:c[1],loc:c[2],built:+c[3],road:c[4],cnt:+c[5],band:+c[6],
+    series:c[7]?c[7].split(',').map(x=>{const [m,p]=x.split(':');return {m,p:+p}}):[],
+    recent:c[8]?c[8].split(',').map(x=>{const [d,a,f,p]=x.split(':');return {d,a:+a,f:+f,p:+p}}):[],
+    geo:c[9]?[+c[9],+c[10]]:null, exact:c[11]==='1', videos:[]}; });
+const VIDS = []; const VMAP = {};
+D.videos.trim().split('\n').forEach(l=>{ if(!l) return; const c=l.split('|'); const cx=CX[+c[0]]; if(!cx) return;
+  let v=VMAP[c[1]]; if(!v){ v=VMAP[c[1]]={id:c[1],t:c[2],ch:c[3],len:c[4],views:+c[5]||0,pub:c[6],cxs:[]}; VIDS.push(v); }
+  v.cxs.push(cx.id); cx.videos.push(v); });
+const WITHV = CX.filter(c=>c.videos.length);
+const SGG = [...new Set(CX.map(c=>c.sido+' '+c.loc.split(' ').filter(w=>/[시군구]$/.test(w)).join(' ')))].sort();
+function secOf(len){ return (len||'0').split(':').reduce((a,x)=>a*60+(+x||0),0); }
+function ageDays(p){ const m=(p||'').match(/(\d+)\s*(초|분|시간|일|주|개월|년)/); if(!m) return 9999; return +m[1]*({초:0,분:0,시간:0.04,일:1,주:7,개월:30,년:365}[m[2]]); }
+VIDS.forEach(v=>{v.sec=secOf(v.len); v.age=ageDays(v.pub);});
+
+const TIERS=[
+ {n:'집구경꾼',xp:0,c:'#b9b0e8',d:'협회에 막 들어온 새내기'},
+ {n:'손품 입문',xp:150,c:'#a99de6',d:'영상 몇 편으로 감을 잡는 중'},
+ {n:'랜선 임장러',xp:400,c:'#9d8fe3',d:'퇴근 후 임장 영상이 일과'},
+ {n:'단지 덕후',xp:800,c:'#7d6dd1',d:'단지 이름만 들어도 그림이 그려짐'},
+ {n:'동네 박사',xp:1500,c:'#5f52b8',d:'동네별 대장 단지를 줄줄 꿰는 단계'},
+ {n:'구 정복자',xp:2500,c:'#463d97',d:'한 구를 통째로 손품으로 정복'},
+ {n:'수도권 마스터',xp:4000,c:'#2f2a72',d:'서울·경기·인천이 머릿속 지도에'},
+ {n:'손품의 신',xp:6000,c:'#ff4d5e',d:'발품 없이도 다 아는 전설'}];
+const BADGES=[
+ {k:'first',ic:'🎬',n:'첫 랜선 임장',d:'영상 1편 시청'},
+ {k:'stamp5',ic:'🏷️',n:'도장 5개',d:'단지 5곳 랜선 임장'},
+ {k:'stamp20',ic:'📮',n:'도장 20개',d:'단지 20곳 랜선 임장'},
+ {k:'course',ic:'🧭',n:'코스 완주',d:'오늘의 코스 3곳 완주'},
+ {k:'hour',ic:'⏱️',n:'1시간 손품',d:'누적 시청 60분'},
+ {k:'field',ic:'👟',n:'발품도 한다',d:'현장 임장 인증 1회'},
+ {k:'sniper',ic:'🎯',n:'시세 저격수',d:'가격 맞히기 오차 5% 이내'},
+ {k:'cup',ic:'🏆',n:'월드컵 우승자 선정',d:'단지 월드컵 완료'},
+ {k:'seoul',ic:'🗼',n:'서울 30곳',d:'서울 단지 30곳 도장'},
+ {k:'gyeonggi',ic:'🌳',n:'경기 30곳',d:'경기 단지 30곳 도장'},
+ {k:'incheon',ic:'⚓',n:'인천 30곳',d:'인천 단지 30곳 도장'},
+ {k:'critic',ic:'✍️',n:'한 줄 평론가',d:'한 줄 평 5개'}];
+const NAV=[
+ {k:'home',t:'홈',i:'<path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/>'},
+ {k:'map',t:'임장 지도',i:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>'},
+ {k:'list',t:'단지 찾기',i:'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>'},
+ {k:'videos',t:'영상 피드',i:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/>'},
+ {k:'cup',t:'단지 월드컵',i:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 6h3v2a3 3 0 0 1-3 3M7 6H4v2a3 3 0 0 0 3 3"/>'},
+ {k:'rank',t:'랭킹',i:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'},
+ {k:'me',t:'내 임장 일지',i:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>'}];
+const TITLES={home:'홈',map:'임장 지도',list:'단지 찾기',detail:'단지 임장',videos:'영상 피드',cup:'살고 싶은 단지 월드컵',rank:'랭킹',me:'내 임장 일지'};
+
+/* ===== 저장 ===== */
+const KEY='sonpum_v1';
+let S=(()=>{ try{ const s=JSON.parse(localStorage.getItem(KEY)); if(s) return s; }catch(e){} return null; })() ||
+  {nick:'',xp:0,watch:{},cx:{},days:{},badges:{},cupWins:{},guesses:0};
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} }
+function cxs(id){ return S.cx[id]||(S.cx[id]={}); }
+
+/* ===== 유틸 ===== */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function today(d=new Date()){const p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());}
+function fmt(v){v=Math.round(v);const e=Math.floor(v/10000),m=v%10000;if(e&&m)return e+'억 '+m.toLocaleString()+'만';if(e)return e+'억';return m.toLocaleString()+'만';}
+function fmtS(v){return v>=10000?(Math.round(v/1000)/10)+'억':Math.round(v).toLocaleString()+'만';}
+function views(n){return n>=10000?(Math.round(n/1000)/10)+'만회':n.toLocaleString()+'회';}
+function thumb(id){return 'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg';}
+function cxThumb(c){ if(c.videos[0]) return thumb(c.videos[0].id); const h=hash(c.name)%360;
+  const svg=`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 160'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='hsl(${h},45%,22%)'/><stop offset='1' stop-color='hsl(${(h+40)%360},50%,12%)'/></linearGradient></defs><rect width='320' height='160' fill='url(#g)'/>${[0,1,2,3,4].map(i=>`<rect x='${30+i*55}' y='${50-(i%3)*15}' width='40' height='${110+(i%3)*15}' fill='hsla(${h},30%,70%,.18)'/>`).join('')}</svg>`;
+  return 'data:image/svg+xml;utf8,'+encodeURIComponent(svg); }
+function ytSearch(c){ return 'https://www.youtube.com/results?search_query='+encodeURIComponent(c.loc.split(' ').slice(-1)[0]+' '+c.name+' 아파트'); }
+function tierOf(xp){let i=0;TIERS.forEach((t,k)=>{if(xp>=t.xp)i=k});return i;}
+function stamped(id){return !!(S.cx[id]&&S.cx[id].stamp);}
+function field(id){return !!(S.cx[id]&&S.cx[id].field);}
+function streak(){let n=0;const d=new Date();if(!S.days[today(d)])d.setDate(d.getDate()-1);while(S.days[today(d)]){n++;d.setDate(d.getDate()-1);}return n;}
+function totalMin(){return Math.round(Object.values(S.watch).reduce((a,w)=>a+(w.sec||0),0)/60);}
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2000);}
+function addXp(n,why){ const b=tierOf(S.xp); S.xp+=n; save(); setTimeout(header,0); if(why) toast(why+' +'+n+' XP'); if(tierOf(S.xp)>b) setTimeout(()=>toast('🎉 등급 상승! 「'+TIERS[tierOf(S.xp)].n+'」'),2100); }
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function hash(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619);}return h>>>0;}
+function dist(a,b){ if(!a.geo||!b.geo) return 99; const dx=(a.geo[0]-b.geo[0]), dy=(a.geo[1]-b.geo[1])*0.8; return Math.sqrt(dx*dx+dy*dy); }
+function checkBadges(){
+  const st=CX.filter(c=>stamped(c.id)); const n=st.length;
+  if(Object.keys(S.watch).length) S.badges.first=1;
+  if(n>=5) S.badges.stamp5=1; if(n>=20) S.badges.stamp20=1;
+  if(totalMin()>=60) S.badges.hour=1;
+  if(CX.some(c=>field(c.id))) S.badges.field=1;
+  [['서울','seoul'],['경기','gyeonggi'],['인천','incheon']].forEach(([s,k])=>{ if(CX.filter(c=>c.sido===s&&stamped(c.id)).length>=30) S.badges[k]=1; });
+  if(Object.values(S.cx).filter(x=>x.memo).length>=5) S.badges.critic=1;
+  save();
+}
+
+/* ===== 오늘의 코스 ===== */
+function course(){
+  const r=rng(hash('course'+today())); const pool=WITHV.filter(c=>c.geo);
+  const a=pool[Math.floor(r()*pool.length)];
+  const near=pool.filter(c=>c!==a).sort((x,y)=>dist(a,x)-dist(a,y)).slice(0,2);
+  return [a,...near];
+}
+
+/* ===== 네비 ===== */
+const svg=i=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${i}</svg>`;
+$('sideNav').innerHTML=NAV.map(n=>`<button data-go="${n.k}">${svg(n.i)}${n.t}</button>`).join('');
+$('bottomNav').innerHTML=NAV.filter(n=>n.k!=='rank').map(n=>`<button data-go="${n.k}">${svg(n.i)}${n.t.replace('내 임장 ','').replace('단지 ','').replace('임장 ','')}</button>`).join('');
+let cur='home', curCx=null;
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-go]'); if(b){ go(b.dataset.go); return; }
+  const c=e.target.closest('[data-cx]'); if(c){ openCx(+c.dataset.cx); return; }
+  const v=e.target.closest('[data-v]'); if(v){ play(v.dataset.v, v.dataset.vcx!=null?+v.dataset.vcx:null); } });
+function go(k){ cur=k; document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+k));
+  const nk=k==='detail'?'list':k;
+  document.querySelectorAll('.nav [data-go],.bottom-nav [data-go]').forEach(b=>b.classList.toggle('on',b.dataset.go===nk));
+  $('pageTitle').textContent=TITLES[k]; render(); window.scrollTo({top:0}); }
+function openCx(id){ curCx=id; go('detail'); }
+
+/* ===== 렌더 ===== */
+function header(){
+  const ti=tierOf(S.xp),t=TIERS[ti];
+  $('pXp').textContent=S.xp.toLocaleString(); $('pStreak').textContent=streak(); $('pStamp').textContent=CX.filter(c=>stamped(c.id)).length+'/'+CX.length;
+  $('sideMe').innerHTML=`<div class="tb" style="background:${t.c}">${ti+1}</div><div><b>${esc(S.nick||'손님')}</b><small>${t.n} · ${S.xp.toLocaleString()} XP</small></div>`;
+}
+function vcard(v,cxId,showCx){
+  const w=S.watch[v.id]; const cx=CX[cxId!=null?cxId:v.cxs[0]];
+  return `<div class="vcard" data-v="${v.id}" data-vcx="${cx.id}"><div class="th"><img loading="lazy" src="${thumb(v.id)}" alt=""><span class="len">${v.len}</span>${w&&w.done?'<span class="seen">시청 완료</span>':''}</div>
+    ${showCx?`<div class="cx">${esc(cx.name)}</div>`:''}<div class="t">${esc(v.t)}</div><div class="m">${esc(v.ch)} · ${views(v.views)} · ${esc(v.pub)}</div></div>`;
+}
+function render(){
+  header(); checkBadges();
+  if(cur==='home') renderHome();
+  if(cur==='map') renderMap();
+  if(cur==='list') renderList();
+  if(cur==='detail') renderDetail();
+  if(cur==='videos') renderVideos();
+  if(cur==='cup') renderCup();
+  if(cur==='rank') renderRank();
+  if(cur==='me') renderMe();
+}
+function renderHome(){
+  const c=course(); const done=c.filter(x=>stamped(x.id)).length;
+  $('courseTitle').innerHTML=`${esc(c[0].loc.split(' ').slice(-1)[0])} 일대 <em>${c.length}곳</em> 랜선 임장`;
+  const mins=c.reduce((a,x)=>a+Math.round((x.videos[0]?.sec||0)/60),0);
+  $('courseDesc').textContent=`단지마다 대표 영상 한 편씩, 약 ${mins}분 코스예요. 세 곳 모두 도장을 찍으면 코스 완주 보너스 50 XP! (${done}/${c.length} 완료)`;
+  $('course').innerHTML=c.map((x,i)=>`<div class="ccard" data-cx="${x.id}"><img src="${cxThumb(x)}" alt=""><span class="no">${i+1}</span>${stamped(x.id)?'<span class="done">도장 ✓</span>':''}<div class="in"><b>${esc(x.name)}</b><small>${esc(x.loc)} · ${x.series.length?'국평 '+fmtS(x.series[x.series.length-1].p):''}</small></div></div>`).join('');
+  const st=CX.filter(c=>stamped(c.id)).length;
+  $('homeStats').innerHTML=[['도장',st+' / '+CX.length],['누적 시청',totalMin()+'분'],['본 영상',Object.values(S.watch).filter(w=>w.done).length+'편'],['연속 출석','🔥 '+streak()+'일']].map(s=>`<div class="stat"><span class="label">${s[0]}</span><b>${s[1]}</b></div>`).join('');
+  $('homeNew').innerHTML=[...VIDS].sort((a,b)=>a.age-b.age).slice(0,6).map(v=>vcard(v,null,true)).join('');
+  $('homeRegion').innerHTML=['서울','경기','인천'].map(s=>{ const all=CX.filter(c=>c.sido===s), n=all.filter(c=>stamped(c.id)).length;
+    return `<div class="row"><b>${s}</b><div class="progress"><i style="width:${n/all.length*100}%"></i></div><span class="right" style="color:var(--sub)">${n}/${all.length}</span></div>`; }).join('');
+  const ti=tierOf(S.xp),t=TIERS[ti],nx=TIERS[ti+1];
+  $('homeTier').innerHTML=`<div style="display:flex;gap:12px;align-items:center"><div class="tb" style="width:48px;height:48px;font-size:17px;background:${t.c}">${ti+1}</div><div><span class="label">내 협회 등급</span><div style="font-size:18px;font-weight:800">${t.n}</div><small style="color:var(--sub)">${t.d}</small></div></div>
+    <div class="progress" style="margin:12px 0 6px"><i style="width:${nx?(S.xp-t.xp)/(nx.xp-t.xp)*100:100}%"></i></div><small style="color:var(--sub)">${nx?`「${nx.n}」까지 ${(nx.xp-S.xp).toLocaleString()} XP`:'최고 등급'}</small>`;
+}
+
+let MAP=null, LAYER=null, KMAP=null, KCL=null, KIW=null, KTRY=false;
+function popupHTML(c,dark){ const sub=dark?'#9a9aab':'#666', link=dark?'#ff8a95':'#e8364a';
+  return `<div style="padding:10px 12px;min-width:190px;font-family:Pretendard,sans-serif;line-height:1.5"><b style="font-size:14px">${esc(c.name)}</b><br><span style="color:${sub};font-size:12px">${esc(c.loc)} · ${c.built}년 · 영상 ${c.videos.length}편</span><br>${c.series.length?`<span style="font-size:12.5px">${c.band}㎡ 최근 중위 <b>${fmt(c.series[c.series.length-1].p)}</b></span><br>`:''}<a href="#" data-cx="${c.id}" style="color:${link};font-weight:700;font-size:13px">임장 들어가기 ›</a></div>`; }
+function dotColor(c){ return field(c.id)?'#3ddc97':stamped(c.id)?'#ff4d5e':c.videos.length?'#8b7cf0':'#7a7a8c'; }
+function renderMap(){
+  const key=(window.KAKAO_KEY||'').trim();
+  if(key&&!KTRY){ KTRY=true; $('map').innerHTML='<div class="empty">카카오 지도를 불러오는 중…</div>';
+    const sc=document.createElement('script'); sc.src='https://dapi.kakao.com/v2/maps/sdk.js?appkey='+encodeURIComponent(key)+'&autoload=false&libraries=clusterer';
+    sc.onload=()=>{ try{ kakao.maps.load(()=>{ initKakao(); drawKakao(); }); }catch(e){ kakaoFail(); } };
+    sc.onerror=kakaoFail; document.head.appendChild(sc); return; }
+  if(KMAP){ setTimeout(()=>{ KMAP.relayout(); drawKakao(); },60); return; }
+  if(key&&KTRY&&!window.__kakaoFailed) return;
+  renderLeaflet();
+}
+function kakaoFail(){ window.__kakaoFailed=1; $('map').innerHTML=''; toast('카카오 지도를 못 불러왔어요. 앱 키와 등록 도메인을 확인해 주세요.'); renderLeaflet(); }
+const KIMG={};
+function kImg(col,r){ const k=col+r; if(KIMG[k]) return KIMG[k]; const d=r*2+4;
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${d}" height="${d}"><circle cx="${d/2}" cy="${d/2}" r="${r}" fill="${col}" stroke="#fff" stroke-width="2"/></svg>`;
+  return KIMG[k]=new kakao.maps.MarkerImage('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg),new kakao.maps.Size(d,d),{offset:new kakao.maps.Point(d/2,d/2)}); }
+function initKakao(){ $('map').innerHTML='';
+  KMAP=new kakao.maps.Map($('map'),{center:new kakao.maps.LatLng(37.45,126.95),level:9});
+  KMAP.addControl(new kakao.maps.ZoomControl(),kakao.maps.ControlPosition.RIGHT);
+  KMAP.addControl(new kakao.maps.MapTypeControl(),kakao.maps.ControlPosition.TOPRIGHT);
+  KCL=new kakao.maps.MarkerClusterer({map:KMAP,averageCenter:true,minLevel:6,gridSize:70,disableClickZoom:false,
+    styles:[{width:'38px',height:'38px',background:'rgba(255,77,94,.85)',borderRadius:'50%',color:'#fff',textAlign:'center',fontWeight:'800',lineHeight:'38px',fontSize:'12px',border:'2px solid #fff'}]});
+  KIW=new kakao.maps.InfoWindow({removable:true}); }
+function drawKakao(){ if(!KMAP) return; KCL.clear();
+  const ms=CX.filter(c=>c.geo).map(c=>{ const big=stamped(c.id)||field(c.id); const m=new kakao.maps.Marker({position:new kakao.maps.LatLng(c.geo[0],c.geo[1]),image:kImg(dotColor(c),big?8:c.videos.length?6:5),title:c.name,clickable:true});
+    kakao.maps.event.addListener(m,'click',()=>{ KIW.setContent(popupHTML(c,false)); KIW.open(KMAP,m); }); return m; });
+  KCL.addMarkers(ms); }
+function renderLeaflet(){
+  if(typeof L==='undefined'){ $('map').innerHTML='<div class="empty">지도를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.</div>'; return; }
+  let first=false;
+  if(!MAP){ first=true; MAP=L.map('map',{zoomControl:true,preferCanvas:true}).setView([37.45,126.95],10);
+    const osm=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; OpenStreetMap',maxZoom:19}).addTo(MAP);
+    let swapped=false; osm.on('tileerror',()=>{ if(swapped) return; swapped=true; MAP.removeLayer(osm);
+      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{attribution:'Tiles &copy; Esri',maxZoom:17}).addTo(MAP).bringToBack(); });
+    LAYER=L.layerGroup().addTo(MAP); }
+  setTimeout(()=>{ MAP.invalidateSize(); if(first){ const pts=CX.filter(c=>c.geo).map(c=>c.geo); if(pts.length) MAP.fitBounds(pts,{padding:[30,30]}); } },60);
+  LAYER.clearLayers();
+  CX.filter(c=>c.geo).forEach(c=>{ const big=stamped(c.id)||field(c.id);
+    L.circleMarker(c.geo,{radius:big?7:c.videos.length?5:3.5,color:'#fff',weight:1,fillColor:dotColor(c),fillOpacity:.9}).addTo(LAYER).bindPopup(popupHTML(c,true)); });
+}
+
+let region='전체', sortBy='hot', listN=60, sggSel='';
+function renderList(){
+  $('regionChips').innerHTML=['전체','서울','경기','인천','영상 있음','미방문'].map(r=>`<button class="chip ${r===region?'on':''}" data-r="${r}">${r}</button>`).join('');
+  $('regionChips').querySelectorAll('button').forEach(b=>b.onclick=()=>{region=b.dataset.r;listN=60;renderList();});
+  if(!$('sgg').options.length){ $('sgg').innerHTML='<option value="">시·군·구 전체</option>'+SGG.map(x=>`<option>${esc(x)}</option>`).join(''); $('sgg').onchange=e=>{sggSel=e.target.value;listN=60;renderList();}; }
+  $('sortChips').innerHTML=[['hot','거래 많은 순'],['high','비싼 순'],['low','저렴한 순'],['new','신축 순'],['video','영상 많은 순']].map(([k,t])=>`<button class="chip ${k===sortBy?'on':''}" data-s="${k}">${t}</button>`).join('');
+  $('sortChips').querySelectorAll('button').forEach(b=>b.onclick=()=>{sortBy=b.dataset.s;listN=60;renderList();});
+  const q=$('q').value.trim().replace(/\s/g,'');
+  const last=c=>c.series.length?c.series[c.series.length-1].p:0;
+  let list=CX.filter(c=>(region==='전체'||c.sido===region||(region==='미방문'&&!stamped(c.id))||(region==='영상 있음'&&c.videos.length))&&(!sggSel||(c.sido+' '+c.loc).startsWith(sggSel))&&(!q||(c.name+c.loc).replace(/\s/g,'').includes(q)));
+  list.sort((a,b)=>sortBy==='hot'?b.cnt-a.cnt:sortBy==='high'?last(b)-last(a):sortBy==='low'?last(a)-last(b):sortBy==='new'?b.built-a.built:b.videos.length-a.videos.length);
+  $('listCount').textContent=`${list.length.toLocaleString()}곳`; $('moreBtn').style.display=list.length>listN?'':'none'; list=list.slice(0,listN);
+  $('cxList').innerHTML=list.length?list.map(c=>`<div class="cx-card" data-cx="${c.id}"><div class="th"><img loading="lazy" src="${cxThumb(c)}" alt="">${field(c.id)?'<div class="stamp field">현장<br>임장</div>':stamped(c.id)?'<div class="stamp">랜선<br>임장</div>':''}</div>
+    <div class="in"><b>${esc(c.name)}</b><div class="loc">${c.sido} ${esc(c.loc)} · ${c.built}년</div>
+    <div class="row"><span>${c.band}㎡ 최근 중위 <strong>${last(c)?fmt(last(c)):'-'}</strong></span><span>영상 ${c.videos.length} · 거래 ${c.cnt}</span></div></div></div>`).join(''):'<div class="empty">찾는 단지가 없어요.</div>';
+}
+$('q').addEventListener('input',()=>{listN=60;renderList();});
+$('moreBtn').onclick=()=>{listN+=60;renderList();};
+
+function chartSVG(c){
+  const s=c.series; if(s.length<2) return '<div class="empty">거래가 적어서 그래프를 그리기 어려워요.</div>';
+  const W=600,H=200,P=36; const ps=s.map(x=>x.p); let mn=Math.min(...ps),mx=Math.max(...ps); const pad=(mx-mn)*.15||mx*.05; mn-=pad; mx+=pad;
+  const X=i=>P+(W-P*2)*i/(s.length-1), Y=p=>H-28-(H-50)*(p-mn)/(mx-mn);
+  const pts=s.map((x,i)=>`${X(i)},${Y(x.p)}`).join(' ');
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
+    <defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff4d5e" stop-opacity=".35"/><stop offset="1" stop-color="#ff4d5e" stop-opacity="0"/></linearGradient></defs>
+    <polygon points="${X(0)},${H-28} ${pts} ${X(s.length-1)},${H-28}" fill="url(#cg)"/>
+    <polyline points="${pts}" fill="none" stroke="#ff4d5e" stroke-width="2.5" stroke-linejoin="round"/>
+    ${s.map((x,i)=>`<circle cx="${X(i)}" cy="${Y(x.p)}" r="3.5" fill="#ff4d5e"/><text x="${X(i)}" y="${H-8}" fill="#6b6b7b" font-size="11" text-anchor="middle">${+x.m.slice(2)}월</text>`).join('')}
+    <text x="${X(s.length-1)}" y="${Y(s[s.length-1].p)-10}" fill="#f2f2f5" font-size="12" font-weight="700" text-anchor="end">${fmtS(s[s.length-1].p)}</text>
+    <text x="${X(0)}" y="${Y(s[0].p)-10}" fill="#9a9aab" font-size="11">${fmtS(s[0].p)}</text></svg>`;
+}
+function renderDetail(){
+  const c=CX[curCx]; if(!c){ go('list'); return; } const st=cxs(c.id);
+  const last=c.series.length?c.series[c.series.length-1].p:0, first=c.series.length?c.series[0].p:0;
+  const chg=first?((last-first)/first*100):0;
+  const watched=c.videos.filter(v=>S.watch[v.id]&&S.watch[v.id].done).length;
+  const target=c.recent[0];
+  $('detail').innerHTML=`
+  <div class="dhead"><div><span class="label" style="cursor:pointer" data-go="list">‹ 단지 목록</span><h2>${esc(c.name)}</h2><div class="loc">${c.sido} ${esc(c.loc)} · ${esc(c.road)}</div>
+    <div class="badges-row"><span class="tag2">${c.built}년 준공</span><span class="tag2">최근 1년 거래 ${c.cnt}건</span><span class="tag2">영상 ${c.videos.length?c.videos.length+'편':'없음'}</span>
+    ${st.stamp?'<span class="tag2 red">🏷️ 랜선 임장 완료</span>':''}${st.field?'<span class="tag2 green">👟 현장 임장 인증</span>':''}</div></div>
+    <div style="text-align:right"><span class="label">${c.band}㎡ 최근 중위가</span><div style="font-size:26px;font-weight:900;letter-spacing:-1px">${last?fmt(last):'-'}</div>
+    ${first&&c.series.length>1?`<small style="color:${chg>=0?'var(--bad)':'var(--good)'};font-weight:700">${c.series[0].m.slice(0,2)}년 ${+c.series[0].m.slice(2)}월 대비 ${chg>=0?'▲':'▼'} ${Math.abs(chg).toFixed(1)}%</small>`:''}</div></div>
+  <div class="card mt"><div class="sec-title"><span class="bar"></span>랜선 임장 영상 <span style="color:var(--sub);font-size:13px;font-weight:600">${watched}/${c.videos.length}편 시청</span></div>
+    ${c.videos.length?`<div class="vgrid">${c.videos.map(v=>vcard(v,c.id,false)).join('')}</div>`:`<div class="lock" style="text-align:left">아직 모아 둔 영상이 없는 단지예요. 유튜브에서 직접 찾아보고 임장해 보세요.<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><a class="btn sm" href="${ytSearch(c)}" target="_blank" rel="noopener" id="ytS">유튜브에서 이 단지 영상 찾기</a><button class="btn ghost sm" id="ytDone" ${st.stamp?'disabled':''}>${st.stamp?'도장 완료':'영상 보고 왔어요 (도장 받기)'}</button></div></div>`}
+    ${!st.stamp&&c.videos.length?'<p class="hint">영상 한 편을 끝까지 보면 이 단지에 랜선 임장 도장이 찍혀요.</p>':''}</div>
+  <div class="grid2 mt">
+    <div class="card"><div class="sec-title"><span class="bar"></span>${c.band}㎡ 월별 실거래 중위가</div>${chartSVG(c)}
+      <div class="sec-title mt"><span class="bar"></span>최근 실거래</div>
+      <table class="tr"><tr><th>계약일</th><th>전용</th><th>층</th><th class="right">거래가</th></tr>
+      ${c.recent.map((r,i)=>`<tr><td>20${r.d.slice(0,2)}.${r.d.slice(2,4)}.${r.d.slice(4)}</td><td>${r.a}㎡</td><td>${r.f}층</td><td class="right"><b>${i===0&&!st.guessed?'🔒 맞혀 보세요':fmt(r.p)}</b></td></tr>`).join('')}</table></div>
+    <div>
+      <div class="card"><div class="sec-title"><span class="bar"></span>이 집 얼마게?</div><div id="guessArea"></div></div>
+      <div class="card mt"><div class="sec-title"><span class="bar"></span>여기 살고 싶다?</div>
+        <div class="vote"><button id="vYes" class="${st.vote==='yes'?'on':''}">😍 살고 싶다</button><button id="vNo" class="${st.vote==='no'?'on no':''}">🤔 글쎄</button></div>
+        <textarea class="memo" id="memo" placeholder="한 줄 평을 남겨 보세요 (예: 커뮤니티는 최고인데 언덕이 아쉽다)">${esc(st.memo||'')}</textarea>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><small style="color:var(--sub)">한 줄 평은 임장 일지에 모여요</small><button class="btn sm" id="memoSave">저장</button></div></div>
+      <div class="card mt"><div class="sec-title"><span class="bar"></span>현장 임장 인증</div>
+        <p style="color:var(--sub);font-size:13.5px;margin-bottom:10px">랜선으로 본 단지에 직접 다녀왔다면 인증하세요. 지도에 초록 깃발이 꽂혀요.</p>
+        <button class="btn ${st.field?'ghost':''}" id="fieldBtn" style="width:100%">${st.field?'👟 '+st.field+' 다녀옴 (취소하려면 누르기)':'👟 직접 다녀왔어요'}</button></div>
+    </div></div>`;
+  renderGuess(c,target,watched||!c.videos.length?1:0);
+  if($('ytDone')) $('ytDone').onclick=()=>{ if(st.stamp) return; st.stamp=today(); S.days[today()]=1; save(); addXp(20,'🏷️ '+c.name+' 도장'); checkBadges(); renderDetail(); };
+  $('vYes').onclick=()=>{ const f=!st.vote; st.vote=st.vote==='yes'?null:'yes'; save(); if(f) addXp(5,'평가'); renderDetail(); };
+  $('vNo').onclick=()=>{ const f=!st.vote; st.vote=st.vote==='no'?null:'no'; save(); if(f) addXp(5,'평가'); renderDetail(); };
+  $('memoSave').onclick=()=>{ const had=!!st.memo; st.memo=$('memo').value.trim().slice(0,120); st.memoAt=today(); save(); if(!had&&st.memo) addXp(10,'한 줄 평'); else toast('저장했어요'); checkBadges(); header(); };
+  $('fieldBtn').onclick=()=>{ if(st.field){ st.field=null; save(); renderDetail(); return; } st.field=today(); save(); addXp(50,'현장 임장 인증'); checkBadges(); renderDetail(); };
+}
+function renderGuess(c,t,watched){
+  const st=cxs(c.id), box=$('guessArea');
+  if(!t){ box.innerHTML='<div class="empty">최근 거래가 없어요.</div>'; return; }
+  if(st.guessed){ const g=st.guessed; box.innerHTML=`<div style="text-align:center"><span class="label">${t.a}㎡ · ${t.f}층 · 20${t.d.slice(0,2)}.${t.d.slice(2,4)}.${t.d.slice(4)} 계약</span>
+    <div style="display:flex;justify-content:center;gap:24px;margin:12px 0"><div><span class="label">내 답</span><div style="font-size:20px;font-weight:800">${fmt(g.g)}</div></div><div><span class="label">실제</span><div style="font-size:20px;font-weight:800;color:var(--good)">${fmt(t.p)}</div></div></div>
+    <b style="color:${g.err<=.05?'var(--good)':g.err<=.15?'var(--mid)':'var(--bad)'}">오차 ${(g.err*100).toFixed(1)}% · +${g.pts} XP</b></div>`; return; }
+  if(!watched){ box.innerHTML='<div class="lock">🔒 이 단지 영상을 한 편 이상 보면 열려요.<br><small>영상으로 임장한 감으로 최근 거래가를 맞혀 보세요.</small></div>'; return; }
+  const MIN=10000,MAX=1500000; let g=Math.round((c.series.length?c.series[0].p:100000)*(0.65+rng(hash(c.name+t.d))()*0.7)/1000)*1000;
+  const toPos=v=>Math.round(Math.log(v/MIN)/Math.log(MAX/MIN)*1000), toVal=p=>Math.round(MIN*Math.pow(MAX/MIN,p/1000)/100)*100;
+  box.innerHTML=`<div class="guess-box" style="text-align:center"><span class="label">가장 최근 거래 · ${t.a}㎡ · ${t.f}층 · 20${t.d.slice(0,2)}.${t.d.slice(2,4)}.${t.d.slice(4)} 계약</span>
+    <div class="guess-val" id="gv"></div><input type="range" min="0" max="1000" id="gr"><button class="btn" style="width:100%" id="gOk">이 가격이다!</button><p class="hint">그래프 위쪽은 대표 면적 기준이라 면적이 다르면 가격도 달라요.</p></div>`;
+  const set=v=>{g=v;$('gv').textContent=fmt(v);$('gr').value=toPos(v);}; set(g);
+  $('gr').oninput=e=>set(toVal(+e.target.value));
+  $('gOk').onclick=()=>{ const err=Math.abs(g-t.p)/t.p, pts=Math.max(0,Math.round(60*(1-err/0.3))); st.guessed={g,err,pts}; if(err<=.05) S.badges.sniper=1; S.guesses++; save(); addXp(pts,err<=.05?'🎯 저격 성공':'가격 맞히기'); renderDetail(); };
+}
+
+let vFilter='new';
+function renderVideos(){
+  $('vChips').innerHTML=[['new','최신순'],['views','조회수순'],['long','긴 영상(15분+)'],['unseen','아직 안 본 영상']].map(([k,t])=>`<button class="chip ${k===vFilter?'on':''}" data-f="${k}">${t}</button>`).join('');
+  $('vChips').querySelectorAll('button').forEach(b=>b.onclick=()=>{vFilter=b.dataset.f;renderVideos();});
+  let l=[...VIDS]; if(vFilter==='long') l=l.filter(v=>v.sec>=900); if(vFilter==='unseen') l=l.filter(v=>!(S.watch[v.id]&&S.watch[v.id].done));
+  l.sort((a,b)=>vFilter==='views'?b.views-a.views:a.age-b.age);
+  $('allVideos').innerHTML=l.map(v=>vcard(v,null,true)).join('')||'<div class="empty">다 봤어요! 손품의 신이 머지않았어요.</div>';
+}
+
+/* ===== 플레이어 ===== */
+let P=null;
+function play(id,cxId){
+  const v=VMAP[id]; if(!v) return; const cx=CX[cxId!=null?cxId:v.cxs[0]];
+  P={id,cx:cx.id,start:Date.now(),acc:0,vis:true};
+  $('frame').innerHTML = location.protocol==='file:'
+    ? `<a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener" style="position:absolute;inset:0;display:grid;place-items:center;background:#000 url(${thumb(id)}) center/cover;text-decoration:none">
+        <span style="background:#000c;padding:18px 22px;border-radius:14px;text-align:center;max-width:80%"><b style="font-size:18px;color:#fff">▶ 유튜브에서 보기</b><br><small style="color:#ccc">파일을 더블클릭해서 열면 유튜브가 사이트 안 재생을 막아요.<br>폴더의 「손품협회 실행.bat」으로 열면 여기서 바로 재생됩니다.</small></span></a>`
+    : `<iframe src="https://www.youtube.com/embed/${id}?autoplay=1&rel=0&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+  $('pTitle').innerHTML=`${esc(v.t)}<small>${esc(cx.name)} · ${esc(v.ch)} · ${v.len}</small>`;
+  $('pYt').href='https://www.youtube.com/watch?v='+id;
+  $('playerBg').classList.add('on'); tick();
+}
+function elapsed(){ return P?P.acc+(document.hidden?0:(Date.now()-P.start)/1000):0; }
+document.addEventListener('visibilitychange',()=>{ if(!P) return; if(document.hidden){P.acc+=(Date.now()-P.start)/1000;} P.start=Date.now(); });
+function tick(){ if(!P) return; const s=Math.floor(elapsed()); $('pTimer').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'); setTimeout(tick,500); }
+function closePlayer(markDone){
+  if(!P) return; const v=VMAP[P.id]; const sec=Math.min(Math.round(elapsed()),v.sec||3600);
+  const w=S.watch[P.id]||(S.watch[P.id]={sec:0,done:false});
+  const prev=w.sec; w.sec=Math.min((v.sec||3600),w.sec+sec);
+  const gained=Math.floor(w.sec/60)-Math.floor(prev/60);
+  const autoDone=w.sec>=Math.min(v.sec*0.5,180);
+  const wasDone=w.done; if(markDone||autoDone) w.done=true;
+  S.days[today()]=1;
+  let xp=Math.max(0,gained), msgs=[];
+  const st=cxs(P.cx);
+  if(w.done&&!wasDone){ xp+=10; msgs.push('영상 시청'); }
+  if(w.done&&!st.stamp){ st.stamp=today(); xp+=30; msgs.push('🏷️ '+CX[P.cx].name+' 도장'); }
+  const c=course(); if(!S.courseDone||S.courseDone!==today()){ if(c.every(x=>stamped(x.id))){ S.courseDone=today(); S.badges.course=1; xp+=50; msgs.push('🧭 오늘의 코스 완주'); } }
+  save(); $('frame').innerHTML=''; $('playerBg').classList.remove('on'); P=null;
+  if(xp) addXp(xp,msgs.length?msgs.join(' · '):'시청 시간'); checkBadges(); render();
+}
+$('pClose').onclick=()=>closePlayer(false);
+$('pDone').onclick=()=>closePlayer(true);
+$('playerBg').addEventListener('click',e=>{ if(e.target.id==='playerBg') closePlayer(false); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&P) closePlayer(false); });
+
+/* ===== 월드컵 ===== */
+let CUP=null;
+function newCup(){ const pool=WITHV; const r=rng(Date.now()%100000); const a=[...pool].sort(()=>r()-.5).slice(0,16); CUP={round:a,next:[],i:0,size:16}; }
+function renderCup(){
+  if(!CUP) newCup();
+  const box=$('cup');
+  if(CUP.round.length===1){ const w=CUP.round[0];
+    if(!CUP.paid){ CUP.paid=1; S.cupWins[w.id]=(S.cupWins[w.id]||0)+1; S.badges.cup=1; save(); addXp(20,'월드컵 완료'); }
+    const top=Object.entries(S.cupWins).sort((a,b)=>b[1]-a[1]).slice(0,5);
+    box.innerHTML=`<div class="card" style="text-align:center"><span class="label">나의 살고 싶은 단지 1위</span><h2 style="font-size:30px;margin:6px 0 14px">🏆 ${esc(w.name)}</h2>
+      <img src="${thumb(w.videos[0].id)}" style="width:100%;max-width:520px;border-radius:14px" alt=""><div style="margin-top:14px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+      <button class="btn" data-cx="${w.id}">이 단지 임장하러 가기</button><button class="btn ghost" id="cupShare">결과 복사</button><button class="btn ghost" id="cupAgain">한 판 더</button></div></div>
+      <div class="card mt"><div class="sec-title"><span class="bar"></span>내 역대 우승 단지</div>${top.map(([id,n],i)=>`<div class="rank-row" data-cx="${id}" style="cursor:pointer"><b>${i+1}</b><span>${esc(CX[id].name)}</span><span class="right">${n}회 우승</span><span></span></div>`).join('')}</div>`;
+    $('cupAgain').onclick=()=>{CUP=null;renderCup();};
+    $('cupShare').onclick=()=>copy(`🏆 손품협회 단지 월드컵\n내가 살고 싶은 단지 1위: ${w.name}\n너는 어디?`);
+    return; }
+  const a=CUP.round[CUP.i], b=CUP.round[CUP.i+1]; const rname=CUP.round.length===2?'결승':CUP.round.length+'강';
+  const card=c=>`<div class="wc-card" data-pick="${c.id}"><img src="${thumb(c.videos[0].id)}" alt=""><div class="in"><b>${esc(c.name)}</b><div class="m">${c.sido} ${esc(c.loc)} · ${c.built}년<br>${c.band}㎡ 최근 중위 ${c.series.length?fmt(c.series[c.series.length-1].p):'-'}</div></div></div>`;
+  box.innerHTML=`<div style="text-align:center;margin-bottom:14px"><span class="tag2 red">${rname} ${CUP.i/2+1} / ${CUP.round.length/2}</span><h2 style="margin-top:8px;letter-spacing:-.5px">어디 살래?</h2></div>
+    <div class="wc">${card(a)}<div class="vs">VS</div>${card(b)}</div>`;
+  box.querySelectorAll('[data-pick]').forEach(el=>el.onclick=()=>{ CUP.next.push(CX[+el.dataset.pick]); CUP.i+=2; if(CUP.i>=CUP.round.length){ CUP.round=CUP.next; CUP.next=[]; CUP.i=0; } renderCup(); });
+}
+function copy(t){ const ok=()=>toast('복사했어요! 단톡방에 붙여 넣어 보세요'); if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok,()=>fb()); else fb(); function fb(){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove();ok();} }
+
+/* ===== 랭킹 ===== */
+const DEMO=[['압구정 손품왕',7200,241,980],['송도 퍼스트파커',5400,183,760],['잠실 엘리트',4600,150,690],['과천 고수',3900,127,610],['청약 9수생',3100,92,520],['마래푸 덕후',2500,68,440],['동탄 새댁',1900,45,350],['랜선 임장러',1200,31,260],['퇴근후임장',700,17,170],['집구경 중',260,3,60]];
+let rTab='xp';
+function renderRank(){
+  $('rankTabs').innerHTML=[['xp','누적 XP'],['stamp','도장 수'],['min','시청 시간']].map(([k,t])=>`<button class="chip ${k===rTab?'on':''}" data-t="${k}">${t}</button>`).join('');
+  $('rankTabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{rTab=b.dataset.t;renderRank();});
+  const me={n:S.nick||'나',xp:S.xp,stamp:CX.filter(c=>stamped(c.id)).length,min:totalMin(),me:1};
+  const l=DEMO.map(d=>({n:d[0],xp:d[1],stamp:d[2],min:d[3]})).concat([me]).sort((a,b)=>b[rTab]-a[rTab]);
+  $('rankList').innerHTML=l.map((x,i)=>{const ti=tierOf(x.xp);return `<div class="rank-row ${x.me?'me':''}"><b style="text-align:center;color:${i<3?'var(--accent)':'inherit'}">${i+1}</b><span style="display:flex;gap:8px;align-items:center"><span class="tb" style="width:26px;height:26px;font-size:11px;background:${TIERS[ti].c}">${ti+1}</span>${esc(x.n)}${x.me?' <small style="color:var(--accent);font-weight:700">나</small>':''}</span><span class="right">${rTab==='xp'?x.xp.toLocaleString()+' XP':rTab==='stamp'?x.stamp+'곳':x.min+'분'}</span><span class="right" style="color:var(--sub);font-size:12px">${TIERS[ti].n}</span></div>`}).join('');
+}
+
+/* ===== 내 일지 ===== */
+function renderMe(){
+  const ti=tierOf(S.xp);
+  $('ladder').innerHTML=TIERS.map((t,i)=>`<div class="step ${i===ti?'me':''}" style="height:${30+i*10}%;background:${t.c}"><span class="n">${i+1}</span><b>${t.n}</b><span style="opacity:.8">${t.xp.toLocaleString()}</span></div>`).join('');
+  $('badges').innerHTML=BADGES.map(b=>`<div class="bd ${S.badges[b.k]?'got':''}"><div class="ic">${b.ic}</div><b>${b.n}</b><small>${b.d}</small></div>`).join('');
+  const st=CX.filter(c=>S.cx[c.id]&&(S.cx[c.id].stamp||S.cx[c.id].memo||S.cx[c.id].vote)).sort((a,b)=>(S.cx[b.id].stamp||'').localeCompare(S.cx[a.id].stamp||''));
+  $('journal').innerHTML=st.length?st.map(c=>{const x=S.cx[c.id];return `<div class="rank-row" data-cx="${c.id}" style="cursor:pointer;grid-template-columns:96px 1fr auto"><span style="color:var(--sub);font-size:12.5px">${x.stamp||'-'}</span><span><b>${esc(c.name)}</b> ${x.vote==='yes'?'😍':x.vote==='no'?'🤔':''}${x.field?' 👟':''}<br><small style="color:var(--sub)">${esc(x.memo||'한 줄 평 없음')}</small></span><span class="right" style="color:var(--sub);font-size:12px">${x.guessed?'오차 '+(x.guessed.err*100).toFixed(0)+'%':''}</span></div>`}).join(''):'<div class="empty">아직 임장한 단지가 없어요. 오늘의 코스부터 시작해 보세요.</div>';
+  $('dataMeta').textContent=`단지 ${CX.length}곳 · 영상 ${VIDS.length}편 · ${D.updated} 기준`;
+}
+$('resetBtn').onclick=()=>{ const b=$('resetBtn'); if(b.dataset.c){ S={nick:S.nick,xp:0,watch:{},cx:{},days:{},badges:{},cupWins:{},guesses:0}; save(); b.textContent='내 기록 초기화'; delete b.dataset.c; toast('초기화했어요'); render(); } else { b.dataset.c=1; b.textContent='한 번 더 누르면 초기화돼요'; } };
+
+/* ===== 시작 ===== */
+$('nickOk').onclick=()=>{ S.nick=$('nickIn').value.trim()||'익명의 손품러'; save(); $('nickBg').classList.remove('on'); render(); };
+$('nickIn').addEventListener('keydown',e=>{ if(e.key==='Enter') $('nickOk').click(); });
+go('home');
+if(!S.nick){ $('nickBg').classList.add('on'); setTimeout(()=>$('nickIn').focus(),50); }
+</script>
+</body>
+</html>
