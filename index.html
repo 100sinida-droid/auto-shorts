@@ -162,6 +162,90 @@ textarea.memo{width:100%;background:var(--panel2);border:1px solid var(--line);c
 .bd b{display:block;font-size:13px;margin-top:3px}
 .bd small{color:var(--sub);font-size:11.5px}
 
+/* play hub & games */
+.play-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.pcard{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;cursor:pointer;transition:.15s;position:relative;overflow:hidden}
+.pcard:hover{border-color:var(--accent);transform:translateY(-3px)}
+.pcard .em{font-size:34px}
+.pcard b{display:block;font-size:17px;margin:8px 0 4px;letter-spacing:-.4px}
+.pcard p{color:var(--sub);font-size:13.5px}
+.pcard .best{position:absolute;right:14px;top:14px;font-size:11.5px;color:var(--mid);font-weight:700}
+.hilo{display:grid;grid-template-columns:1fr 70px 1fr;gap:14px;align-items:stretch}
+.hl-card{background:var(--panel);border:2px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;transition:.15s;display:flex;flex-direction:column}
+.hl-card:hover{border-color:var(--accent)}
+.hl-card img{width:100%;aspect-ratio:16/8;object-fit:cover;display:block}
+.hl-card .in{padding:14px;flex:1}
+.hl-card b{font-size:18px;letter-spacing:-.5px}
+.hl-card .m{color:var(--sub);font-size:13px;margin-top:4px}
+.hl-card .pr{font-size:22px;font-weight:900;margin-top:10px;letter-spacing:-.6px}
+.hl-card.win{border-color:var(--good)} .hl-card.lose{border-color:var(--bad);opacity:.8}
+.hilo .mid{display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;color:var(--accent)}
+.field{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.field input,.field select{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:12px;font-size:16px;outline:none}
+.field input:focus{border-color:var(--accent)}
+.big-num{font-size:40px;font-weight:900;letter-spacing:-1.5px}
+.rowlist .rr{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;padding:11px 6px;border-bottom:1px solid var(--line);font-size:14px;cursor:pointer}
+.rowlist .rr:hover{background:var(--panel2)}
+.rowlist .rr small{color:var(--sub)}
+.qopt{display:block;width:100%;text-align:left;background:var(--panel2);border:1px solid var(--line);color:var(--text);padding:14px 16px;border-radius:12px;font-size:15px;margin-top:8px}
+.qopt:hover{border-color:var(--accent)}
+.mission{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.mission:last-child{border:none}
+.mission .ok{color:var(--good);font-weight:800}
+.footer{margin-top:30px;padding:18px 0;border-top:1px solid var(--line);color:var(--dim);font-size:12.5px;display:flex;gap:14px;flex-wrap:wrap}
+.footer a{cursor:pointer;color:var(--sub);text-decoration:none}
+.doc h3{font-size:16px;margin:18px 0 6px}
+.doc p,.doc li{color:#c8c8d4;font-size:14px;line-height:1.7}
+.doc ul{padding-left:18px}
+/* community */
+.daybar{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;color:var(--sub);font-size:13px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.kpi span{font-size:12px;color:var(--sub)} .kpi b{display:block;font-size:22px;letter-spacing:-.6px}
+.kpi small{color:var(--good);font-weight:700;font-size:12px;margin-left:4px}
+.event{background:linear-gradient(135deg,#2a1530,#1a1424);border:1px solid #3a2236;border-radius:16px;padding:20px}
+.event .tag{font-size:11.5px;color:#ff8a95;font-weight:700;letter-spacing:.3px}
+.event h3{font-size:24px;letter-spacing:-.8px;margin:6px 0}
+.event p{color:#c9c2d0;font-size:13.5px}
+.week{display:flex;gap:8px;margin:14px 0}
+.week i{flex:1;text-align:center;font-style:normal;background:#ffffff10;border-radius:10px;padding:8px 0;font-size:12px;color:var(--sub)}
+.week i b{display:block;font-size:16px;color:var(--text)}
+.week i.on{background:var(--accent);color:#fff} .week i.on b{color:#fff}
+.week i.today{outline:2px solid #fff}
+.guide{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.guide div{background:var(--panel2);border-radius:12px;padding:12px 14px;cursor:pointer;display:flex;gap:10px;align-items:center}
+.guide div:hover{outline:1px solid var(--accent)}
+.guide b{display:block;font-size:14px} .guide small{color:var(--sub);font-size:12px}
+.guide .ic{font-size:22px}
+.poll button{display:block;width:100%;text-align:left;position:relative;overflow:hidden;background:var(--panel2);border:1px solid var(--line);color:var(--text);padding:12px 14px;border-radius:11px;margin-top:8px;font-size:14px}
+.poll button i{position:absolute;left:0;top:0;bottom:0;background:#ff4d5e33;transition:width .5s}
+.poll button span{position:relative} .poll button em{position:relative;float:right;font-style:normal;color:var(--sub);font-size:13px}
+.poll button.mine{border-color:var(--accent)}
+.post-row{display:grid;grid-template-columns:76px 1fr auto;gap:10px;align-items:center;padding:12px 6px;border-bottom:1px solid var(--line);cursor:pointer;font-size:14px}
+.post-row:hover{background:var(--panel2)}
+.post-row .c{font-size:11.5px;color:var(--accent2);font-weight:700}
+.post-row small{color:var(--sub);font-size:12px}
+.form input,.form textarea,.form select{width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:12px;font-size:15px;outline:none;margin-bottom:10px;font-family:inherit}
+.form textarea{min-height:180px;resize:vertical}
+.cmt{padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.cmt b{font-size:13px} .cmt small{color:var(--dim);font-size:11.5px;margin-left:6px}
+.offline{background:#ffc94d14;border:1px solid #ffc94d44;color:var(--mid);border-radius:12px;padding:12px 14px;font-size:13.5px}
+.chat-fab{position:fixed;right:22px;bottom:22px;z-index:950;background:var(--accent);color:#fff;border-radius:99px;padding:13px 18px;font-weight:800;box-shadow:0 8px 24px #ff4d5e55;font-size:14.5px}
+.chat-panel{position:fixed;right:22px;bottom:80px;z-index:950;width:360px;height:520px;max-height:calc(100vh - 110px);background:var(--panel);border:1px solid var(--line);border-radius:18px;display:none;flex-direction:column;box-shadow:0 16px 40px #0009}
+.chat-panel.on{display:flex}
+.chat-head{padding:12px 14px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.chat-rooms{display:flex;gap:6px;padding:8px 12px;border-bottom:1px solid var(--line)}
+.chat-rooms button{padding:5px 11px;border-radius:99px;background:var(--panel2);color:var(--sub);font-size:12.5px;font-weight:700;border:1px solid var(--line)}
+.chat-rooms button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.chat-msgs{flex:1;overflow-y:auto;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.msg{max-width:82%;font-size:14px;line-height:1.45}
+.msg .n{font-size:11.5px;color:var(--sub);margin-bottom:2px}
+.msg .b{background:var(--panel2);padding:8px 11px;border-radius:12px 12px 12px 4px;word-break:break-word}
+.msg.me{align-self:flex-end;text-align:right}
+.msg.me .b{background:var(--accent);color:#fff;border-radius:12px 12px 4px 12px;text-align:left}
+.chat-in{display:flex;gap:6px;padding:10px;border-top:1px solid var(--line)}
+.chat-in input{flex:1;background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:10px;font-size:15px;outline:none}
+.seo{margin-top:14px;color:var(--dim);font-size:12.5px;line-height:1.7}
 /* worldcup */
 .wc{display:grid;grid-template-columns:1fr 60px 1fr;gap:14px;align-items:center}
 .wc .vs{font-size:28px;font-weight:900;color:var(--accent);text-align:center}
@@ -176,6 +260,8 @@ textarea.memo{width:100%;background:var(--panel2);border:1px solid var(--line);c
 .empty{color:var(--sub);text-align:center;padding:26px 0;font-size:14px}
 .bottom-nav{display:none}
 @media (max-width:900px){
+  .kpis{grid-template-columns:1fr 1fr}.guide{grid-template-columns:1fr}.chat-panel{right:8px;left:8px;width:auto;bottom:140px;height:60vh}.chat-fab{bottom:84px;right:14px}.post-row{grid-template-columns:1fr auto}.post-row .c{display:none}
+  .play-grid{grid-template-columns:1fr 1fr}.hilo{grid-template-columns:1fr}.hilo .mid{font-size:16px}
   .side{display:none}
   .main{padding:16px 14px 96px}
   .grid2,.course,.wc{grid-template-columns:1fr}
@@ -213,6 +299,16 @@ textarea.memo{width:100%;background:var(--panel2);border:1px solid var(--line);c
     </div>
 
     <section class="view" id="v-home">
+      <div class="daybar"><span id="todayLbl"></span><span>비공식 팬메이드 · 부동산 랜선 임장 클럽</span></div>
+      <div class="kpis" id="kpis"></div>
+      <div class="grid2" style="margin-bottom:16px">
+        <div class="event" id="eventCard"></div>
+        <div class="card"><div class="sec-title"><span class="bar"></span>오늘의 선택</div><div class="poll" id="poll"></div></div>
+      </div>
+      <div class="grid2" style="margin-bottom:16px">
+        <div class="card"><div class="sec-title"><span class="bar"></span>라운지 새 글<span class="more" data-go="lounge">라운지 ›</span></div><div id="homeLounge"></div></div>
+        <div class="card"><div class="sec-title"><span class="bar"></span>손품 가이드</div><div class="guide" id="guide"></div></div>
+      </div>
       <div class="hero">
         <span class="tag" id="courseTag">오늘의 랜선 임장 코스</span>
         <h2 id="courseTitle"></h2>
@@ -220,6 +316,7 @@ textarea.memo{width:100%;background:var(--panel2);border:1px solid var(--line);c
         <div class="course" id="course"></div>
       </div>
       <div class="stats mt" id="homeStats"></div>
+      <div class="play-grid mt" id="homePlay"></div>
       <div class="grid2 mt">
         <div class="card">
           <div class="sec-title"><span class="bar"></span>새로 올라온 임장 영상<span class="more" data-go="videos">전체 보기 ›</span></div>
@@ -252,11 +349,23 @@ textarea.memo{width:100%;background:var(--panel2);border:1px solid var(--line);c
     <section class="view" id="v-detail"><div id="detail"></div></section>
 
     <section class="view" id="v-videos">
-      <div class="toolbar"><div class="chips" id="vChips"></div></div>
+      <div class="toolbar"><div class="chips" id="vChips" style="align-items:center"></div></div>
       <div class="vgrid" id="allVideos"></div>
     </section>
 
     <section class="view" id="v-cup"><div id="cup"></div></section>
+    <section class="view" id="v-dex"><div id="dex"></div></section>
+    <section class="view" id="v-lounge"><div id="lounge"></div></section>
+    <section class="view" id="v-play">
+      <div class="card" style="margin-bottom:16px"><div class="sec-title"><span class="bar"></span>오늘의 미션</div><div id="missions"></div></div>
+      <div class="play-grid" id="playGrid"></div>
+    </section>
+    <section class="view" id="v-hilo"><div id="hilo"></div></section>
+    <section class="view" id="v-budget"><div id="budget"></div></section>
+    <section class="view" id="v-salary"><div id="salary"></div></section>
+    <section class="view" id="v-test"><div id="ptest"></div></section>
+    <section class="view" id="v-charts"><div id="charts"></div></section>
+    <section class="view" id="v-about"><div class="card doc" id="about"></div></section>
 
     <section class="view" id="v-rank">
       <div class="card">
@@ -280,6 +389,8 @@ textarea.memo{width:100%;background:var(--panel2);border:1px solid var(--line);c
         <button class="btn ghost sm mt" id="resetBtn">내 기록 초기화</button>
       </div>
     </section>
+    <div class="footer"><span>© 손품협회</span><a data-go="about" data-doc="intro">사이트 소개</a><a data-go="about" data-doc="privacy">개인정보처리방침</a><a data-go="about" data-doc="terms">이용 안내</a><span>실거래: 국토교통부 실거래가 공개시스템 · 영상: 유튜브 각 채널</span>
+      <p class="seo" style="flex-basis:100%">손품협회는 수도권 아파트를 집에서 둘러보는 랜선 임장 커뮤니티예요. 서울·경기·인천 아파트 실거래가와 시세 그래프, 단지별 임장 영상, 임장 후기 라운지, 실시간 부동산 채팅, 집값 맞히기 게임을 한곳에서 즐길 수 있어요. 손품협회는 개인이 만든 비공식 사이트이며 국토교통부·유튜브 채널과 관련이 없습니다.</p></div>
   </main>
 </div>
 <nav class="bottom-nav" id="bottomNav"></nav>
@@ -304,6 +415,13 @@ textarea.memo{width:100%;background:var(--panel2);border:1px solid var(--line);c
     <input id="nickIn" maxlength="12" placeholder="예: 송도 손품러">
     <button class="btn" style="width:100%" id="nickOk">입회하기</button>
   </div>
+</div>
+<button class="chat-fab" id="chatFab">💬 실시간 채팅 <span id="chatCnt"></span></button>
+<div class="chat-panel" id="chatPanel">
+  <div class="chat-head"><b>💬 손품 채팅방</b><span style="color:var(--sub);font-size:12px" id="chatOn"></span><button class="btn ghost sm" id="chatX">닫기</button></div>
+  <div class="chat-rooms" id="chatRooms"></div>
+  <div class="chat-msgs" id="chatMsgs"></div>
+  <div class="chat-in"><input id="chatIn" maxlength="200" placeholder="부동산 이야기를 나눠 보세요"><button class="btn sm" id="chatSend">전송</button></div>
 </div>
 <div class="toast" id="toast"></div>
 
@@ -352,16 +470,22 @@ const BADGES=[
  {k:'seoul',ic:'🗼',n:'서울 30곳',d:'서울 단지 30곳 도장'},
  {k:'gyeonggi',ic:'🌳',n:'경기 30곳',d:'경기 단지 30곳 도장'},
  {k:'incheon',ic:'⚓',n:'인천 30곳',d:'인천 단지 30곳 도장'},
- {k:'critic',ic:'✍️',n:'한 줄 평론가',d:'한 줄 평 5개'}];
+ {k:'critic',ic:'✍️',n:'한 줄 평론가',d:'한 줄 평 5개'},
+ {k:'attend7',ic:'📅',n:'개근 손품러',d:'한 주 7일 모두 출석'},
+ {k:'writer',ic:'📝',n:'라운지 작가',d:'라운지에 첫 글 쓰기'}];
 const NAV=[
  {k:'home',t:'홈',i:'<path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/>'},
  {k:'map',t:'임장 지도',i:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>'},
  {k:'list',t:'단지 찾기',i:'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>'},
  {k:'videos',t:'영상 피드',i:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/>'},
- {k:'cup',t:'단지 월드컵',i:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 6h3v2a3 3 0 0 1-3 3M7 6H4v2a3 3 0 0 0 3 3"/>'},
- {k:'rank',t:'랭킹',i:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'},
+ {k:'lounge',t:'라운지',i:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>'},
+ {k:'play',t:'부동산 놀이터',i:'<circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/>'},
+ {k:'charts',t:'시세 랭킹',i:'<path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/>'},
+ {k:'rank',t:'명예의 전당',i:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 6h3v2a3 3 0 0 1-3 3M7 6H4v2a3 3 0 0 0 3 3"/>'},
+ {k:'dex',t:'단지 도감',i:'<rect x="3" y="4" width="7" height="9" rx="1.5"/><rect x="14" y="4" width="7" height="9" rx="1.5"/><rect x="8.5" y="11" width="7" height="9" rx="1.5"/>'},
  {k:'me',t:'내 임장 일지',i:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>'}];
-const TITLES={home:'홈',map:'임장 지도',list:'단지 찾기',detail:'단지 임장',videos:'영상 피드',cup:'살고 싶은 단지 월드컵',rank:'랭킹',me:'내 임장 일지'};
+const TITLES={home:'홈',map:'임장 지도',list:'단지 찾기',detail:'단지 임장',videos:'영상 피드',cup:'살고 싶은 단지 월드컵',rank:'명예의 전당',me:'내 임장 일지',play:'부동산 놀이터',hilo:'어디가 더 비쌀까?',budget:'내 돈으로 어디 살까',salary:'월급으로 몇 년?',test:'나의 집 성향 테스트',charts:'시세 랭킹',about:'손품협회 안내',lounge:'라운지',dex:'단지 도감'};
+const PLAYK=['cup','hilo','budget','salary','test'];
 
 /* ===== 저장 ===== */
 const KEY='sonpum_v1';
@@ -414,16 +538,17 @@ function course(){
 /* ===== 네비 ===== */
 const svg=i=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${i}</svg>`;
 $('sideNav').innerHTML=NAV.map(n=>`<button data-go="${n.k}">${svg(n.i)}${n.t}</button>`).join('');
-$('bottomNav').innerHTML=NAV.filter(n=>n.k!=='rank').map(n=>`<button data-go="${n.k}">${svg(n.i)}${n.t.replace('내 임장 ','').replace('단지 ','').replace('임장 ','')}</button>`).join('');
+$('bottomNav').innerHTML=NAV.filter(n=>!['rank','videos','charts','list','dex'].includes(n.k)).map(n=>`<button data-go="${n.k}">${svg(n.i)}${n.t.replace('내 임장 ','').replace('단지 ','').replace('임장 ','')}</button>`).join('');
 let cur='home', curCx=null;
-document.addEventListener('click',e=>{ const b=e.target.closest('[data-go]'); if(b){ go(b.dataset.go); return; }
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-go]'); if(b){ if(b.dataset.doc) docSel=b.dataset.doc; go(b.dataset.go); return; }
   const c=e.target.closest('[data-cx]'); if(c){ openCx(+c.dataset.cx); return; }
   const v=e.target.closest('[data-v]'); if(v){ play(v.dataset.v, v.dataset.vcx!=null?+v.dataset.vcx:null); } });
-function go(k){ cur=k; document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+k));
-  const nk=k==='detail'?'list':k;
+function go(k){ cur=k; track('view',k); document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+k));
+  if(PLAYK.includes(k)||k==='charts'||k==='dex') track('game',k);
+  const nk=k==='detail'?'list':PLAYK.includes(k)?'play':k==='about'?'me':k;
   document.querySelectorAll('.nav [data-go],.bottom-nav [data-go]').forEach(b=>b.classList.toggle('on',b.dataset.go===nk));
   $('pageTitle').textContent=TITLES[k]; render(); window.scrollTo({top:0}); }
-function openCx(id){ curCx=id; go('detail'); }
+function openCx(id){ curCx=id; if(CX[id]) track('cx',CX[id].name,CX[id].sido); go('detail'); }
 
 /* ===== 렌더 ===== */
 function header(){
@@ -438,12 +563,21 @@ function vcard(v,cxId,showCx){
 }
 function render(){
   header(); checkBadges();
-  if(cur==='home') renderHome();
+  if(cur==='home'){ renderHome(); renderHomeTop(); }
   if(cur==='map') renderMap();
   if(cur==='list') renderList();
   if(cur==='detail') renderDetail();
   if(cur==='videos') renderVideos();
   if(cur==='cup') renderCup();
+  if(cur==='play') renderPlay();
+  if(cur==='hilo') renderHilo();
+  if(cur==='budget') renderBudget();
+  if(cur==='salary') renderSalary();
+  if(cur==='test') renderTest();
+  if(cur==='charts') renderCharts();
+  if(cur==='about') renderAbout();
+  if(cur==='lounge') renderLounge();
+  if(cur==='dex') renderDex();
   if(cur==='rank') renderRank();
   if(cur==='me') renderMe();
 }
@@ -455,6 +589,7 @@ function renderHome(){
   $('course').innerHTML=c.map((x,i)=>`<div class="ccard" data-cx="${x.id}"><img src="${cxThumb(x)}" alt=""><span class="no">${i+1}</span>${stamped(x.id)?'<span class="done">도장 ✓</span>':''}<div class="in"><b>${esc(x.name)}</b><small>${esc(x.loc)} · ${x.series.length?'국평 '+fmtS(x.series[x.series.length-1].p):''}</small></div></div>`).join('');
   const st=CX.filter(c=>stamped(c.id)).length;
   $('homeStats').innerHTML=[['도장',st+' / '+CX.length],['누적 시청',totalMin()+'분'],['본 영상',Object.values(S.watch).filter(w=>w.done).length+'편'],['연속 출석','🔥 '+streak()+'일']].map(s=>`<div class="stat"><span class="label">${s[0]}</span><b>${s[1]}</b></div>`).join('');
+  $('homePlay').innerHTML=[['hilo','⚖️','어디가 더 비쌀까?',S.hiloBest?`내 최고 ${S.hiloBest}연승`:'몇 연승 할 수 있을까'],['budget','💰','내 돈으로 어디 살까','예산 넣고 살 수 있는 단지 찾기'],['test','🧭','나의 집 성향 테스트',S.testType||'6문항, 1분']].map(([k,e,t,d])=>`<div class="pcard" data-go="${k}" style="padding:16px"><div class="em" style="font-size:26px">${e}</div><b>${t}</b><p>${esc(d)}</p></div>`).join('');
   $('homeNew').innerHTML=[...VIDS].sort((a,b)=>a.age-b.age).slice(0,6).map(v=>vcard(v,null,true)).join('');
   $('homeRegion').innerHTML=['서울','경기','인천'].map(s=>{ const all=CX.filter(c=>c.sido===s), n=all.filter(c=>stamped(c.id)).length;
     return `<div class="row"><b>${s}</b><div class="progress"><i style="width:${n/all.length*100}%"></i></div><span class="right" style="color:var(--sub)">${n}/${all.length}</span></div>`; }).join('');
@@ -523,7 +658,7 @@ function renderList(){
     <div class="in"><b>${esc(c.name)}</b><div class="loc">${c.sido} ${esc(c.loc)} · ${c.built}년</div>
     <div class="row"><span>${c.band}㎡ 최근 중위 <strong>${last(c)?fmt(last(c)):'-'}</strong></span><span>영상 ${c.videos.length} · 거래 ${c.cnt}</span></div></div></div>`).join(''):'<div class="empty">찾는 단지가 없어요.</div>';
 }
-$('q').addEventListener('input',()=>{listN=60;renderList();});
+$('q').addEventListener('input',()=>{listN=60;renderList(); clearTimeout(window.__sqT); window.__sqT=setTimeout(()=>{ const v=$('q').value.trim(); if(v.length>=2) track('search',v,'단지'); },1500);});
 $('moreBtn').onclick=()=>{listN+=60;renderList();};
 
 function chartSVG(c){
@@ -589,23 +724,32 @@ function renderGuess(c,t,watched){
     <div class="guess-val" id="gv"></div><input type="range" min="0" max="1000" id="gr"><button class="btn" style="width:100%" id="gOk">이 가격이다!</button><p class="hint">그래프 위쪽은 대표 면적 기준이라 면적이 다르면 가격도 달라요.</p></div>`;
   const set=v=>{g=v;$('gv').textContent=fmt(v);$('gr').value=toPos(v);}; set(g);
   $('gr').oninput=e=>set(toVal(+e.target.value));
-  $('gOk').onclick=()=>{ const err=Math.abs(g-t.p)/t.p, pts=Math.max(0,Math.round(60*(1-err/0.3))); st.guessed={g,err,pts}; if(err<=.05) S.badges.sniper=1; S.guesses++; save(); addXp(pts,err<=.05?'🎯 저격 성공':'가격 맞히기'); renderDetail(); };
+  $('gOk').onclick=()=>{ const err=Math.abs(g-t.p)/t.p, pts=Math.max(0,Math.round(60*(1-err/0.3))); st.guessed={g,err,pts}; if(err<=.05) S.badges.sniper=1; S.guesses++; save(); addXp(pts,err<=.05?'🎯 저격 성공':'가격 맞히기'); setTimeout(()=>missionTick('quiz'),2300); renderDetail(); };
 }
 
-let vFilter='new';
+let vFilter='new', vQ='', vN=48;
+function ageGroup(d){ return d<1?'오늘':d<7?'이번 주':d<31?'이번 달':d<365?'올해':'예전 영상'; }
 function renderVideos(){
-  $('vChips').innerHTML=[['new','최신순'],['views','조회수순'],['long','긴 영상(15분+)'],['unseen','아직 안 본 영상']].map(([k,t])=>`<button class="chip ${k===vFilter?'on':''}" data-f="${k}">${t}</button>`).join('');
-  $('vChips').querySelectorAll('button').forEach(b=>b.onclick=()=>{vFilter=b.dataset.f;renderVideos();});
+  $('vChips').innerHTML=`<input class="search" id="vQ" placeholder="단지·동네·채널 검색 (예: 송도, 반포, 임장특공대)" value="${esc(vQ)}" style="flex:1;min-width:220px">`+[['new','최신순'],['views','조회수순'],['long','긴 영상(15분+)'],['unseen','안 본 것만']].map(([k,t])=>`<button class="chip ${k===vFilter?'on':''}" data-f="${k}">${t}</button>`).join('');
+  $('vChips').style.width='100%';
+  $('vChips').querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{vFilter=b.dataset.f;vN=48;renderVideos();});
+  $('vQ').oninput=e=>{ vQ=e.target.value; vN=48; clearTimeout(window.__vqT); window.__vqT=setTimeout(()=>{ renderVideos(); const el=$('vQ'); el.focus(); el.setSelectionRange(el.value.length,el.value.length); },250); };
   let l=[...VIDS]; if(vFilter==='long') l=l.filter(v=>v.sec>=900); if(vFilter==='unseen') l=l.filter(v=>!(S.watch[v.id]&&S.watch[v.id].done));
+  const q=vQ.replace(/\s/g,''); if(q) l=l.filter(v=>(v.t+v.ch+v.cxs.map(i=>CX[i].name+CX[i].loc).join('')).replace(/\s/g,'').includes(q));
   l.sort((a,b)=>vFilter==='views'?b.views-a.views:a.age-b.age);
-  $('allVideos').innerHTML=l.map(v=>vcard(v,null,true)).join('')||'<div class="empty">다 봤어요! 손품의 신이 머지않았어요.</div>';
+  const total=l.length; l=l.slice(0,vN);
+  let html=`<p class="hint" style="grid-column:1/-1;margin:0 0 4px">${total.toLocaleString()}편</p>`, g='';
+  l.forEach(v=>{ if(vFilter!=='views'){ const ng=ageGroup(v.age); if(ng!==g){ g=ng; html+=`<div class="sec-title" style="grid-column:1/-1;margin:10px 0 0"><span class="bar"></span>${g}</div>`; } } html+=vcard(v,null,true); });
+  if(total>vN) html+=`<div style="grid-column:1/-1;text-align:center"><button class="btn ghost" id="vMore">더 보기</button></div>`;
+  $('allVideos').innerHTML=total?html:'<div class="empty" style="grid-column:1/-1">조건에 맞는 영상이 없어요.</div>';
+  if($('vMore')) $('vMore').onclick=()=>{ vN+=48; renderVideos(); };
 }
 
 /* ===== 플레이어 ===== */
 let P=null;
 function play(id,cxId){
   const v=VMAP[id]; if(!v) return; const cx=CX[cxId!=null?cxId:v.cxs[0]];
-  P={id,cx:cx.id,start:Date.now(),acc:0,vis:true};
+  P={id,cx:cx.id,start:Date.now(),acc:0,vis:true}; track('play',id,cx.name);
   $('frame').innerHTML = location.protocol==='file:'
     ? `<a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener" style="position:absolute;inset:0;display:grid;place-items:center;background:#000 url(${thumb(id)}) center/cover;text-decoration:none">
         <span style="background:#000c;padding:18px 22px;border-radius:14px;text-align:center;max-width:80%"><b style="font-size:18px;color:#fff">▶ 유튜브에서 보기</b><br><small style="color:#ccc">파일을 더블클릭해서 열면 유튜브가 사이트 안 재생을 막아요.<br>폴더의 「손품협회 실행.bat」으로 열면 여기서 바로 재생됩니다.</small></span></a>`
@@ -627,7 +771,7 @@ function closePlayer(markDone){
   S.days[today()]=1;
   let xp=Math.max(0,gained), msgs=[];
   const st=cxs(P.cx);
-  if(w.done&&!wasDone){ xp+=10; msgs.push('영상 시청'); }
+  if(w.done&&!wasDone){ xp+=10; msgs.push('영상 시청'); setTimeout(()=>missionTick('watch'),2300); }
   if(w.done&&!st.stamp){ st.stamp=today(); xp+=30; msgs.push('🏷️ '+CX[P.cx].name+' 도장'); }
   const c=course(); if(!S.courseDone||S.courseDone!==today()){ if(c.every(x=>stamped(x.id))){ S.courseDone=today(); S.badges.course=1; xp+=50; msgs.push('🧭 오늘의 코스 완주'); } }
   save(); $('frame').innerHTML=''; $('playerBg').classList.remove('on'); P=null;
@@ -665,12 +809,36 @@ function copy(t){ const ok=()=>toast('복사했어요! 단톡방에 붙여 넣�
 /* ===== 랭킹 ===== */
 const DEMO=[['압구정 손품왕',7200,241,980],['송도 퍼스트파커',5400,183,760],['잠실 엘리트',4600,150,690],['과천 고수',3900,127,610],['청약 9수생',3100,92,520],['마래푸 덕후',2500,68,440],['동탄 새댁',1900,45,350],['랜선 임장러',1200,31,260],['퇴근후임장',700,17,170],['집구경 중',260,3,60]];
 let rTab='xp';
-function renderRank(){
+async function pushScore(){ try{ await api('score',{method:'POST',body:{xp:S.xp,stamps:CX.filter(c=>stamped(c.id)).length,minutes:totalMin()}}); }catch(e){} }
+async function renderRank(){
+  const key={xp:'xp',stamp:'stamps',min:'minutes'}[rTab];
   $('rankTabs').innerHTML=[['xp','누적 XP'],['stamp','도장 수'],['min','시청 시간']].map(([k,t])=>`<button class="chip ${k===rTab?'on':''}" data-t="${k}">${t}</button>`).join('');
   $('rankTabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{rTab=b.dataset.t;renderRank();});
-  const me={n:S.nick||'나',xp:S.xp,stamp:CX.filter(c=>stamped(c.id)).length,min:totalMin(),me:1};
-  const l=DEMO.map(d=>({n:d[0],xp:d[1],stamp:d[2],min:d[3]})).concat([me]).sort((a,b)=>b[rTab]-a[rTab]);
-  $('rankList').innerHTML=l.map((x,i)=>{const ti=tierOf(x.xp);return `<div class="rank-row ${x.me?'me':''}"><b style="text-align:center;color:${i<3?'var(--accent)':'inherit'}">${i+1}</b><span style="display:flex;gap:8px;align-items:center"><span class="tb" style="width:26px;height:26px;font-size:11px;background:${TIERS[ti].c}">${ti+1}</span>${esc(x.n)}${x.me?' <small style="color:var(--accent);font-weight:700">나</small>':''}</span><span class="right">${rTab==='xp'?x.xp.toLocaleString()+' XP':rTab==='stamp'?x.stamp+'곳':x.min+'분'}</span><span class="right" style="color:var(--sub);font-size:12px">${TIERS[ti].n}</span></div>`}).join('');
+  const fmtV=x=>rTab==='xp'?Number(x.xp).toLocaleString()+' XP':rTab==='stamp'?x.stamps+'곳':x.minutes+'분';
+  const row=(x,i)=>{const ti=tierOf(x.xp);return `<div class="rank-row ${x.me?'me':''}"><b style="text-align:center;color:${i<3?'var(--accent)':'inherit'}">${i<3?['🥇','🥈','🥉'][i]:i+1}</b><span style="display:flex;gap:8px;align-items:center"><span class="tb" style="width:26px;height:26px;font-size:11px;background:${TIERS[ti].c}">${ti+1}</span>${esc(x.nick)}${x.me?' <small style="color:var(--accent);font-weight:700">나</small>':''}</span><span class="right">${fmtV(x)}</span><span class="right" style="color:var(--sub);font-size:12px">${TIERS[ti].n}</span></div>`};
+  try{ await pushScore(); const r=await api('ranking?by='+key+'&vid='+encodeURIComponent(S.vid));
+    $('rankList').innerHTML=(r.rows.length?r.rows.map(row).join(''):'<div class="empty">아직 기록이 없어요</div>')+(r.me&&!r.rows.some(x=>x.me)?`<div class="hint" style="margin-top:10px">내 순위: ${r.me.rank}위</div>`:'');
+    document.querySelector('#v-rank .hint').textContent='※ 기록은 각자 브라우저에 쌓인 점수를 보낸 값이라 참고용이에요. 회원 랭킹은 페이지를 열 때마다 갱신돼요.';
+  }catch(e){
+    const me={nick:S.nick||'나',xp:S.xp,stamps:CX.filter(c=>stamped(c.id)).length,minutes:totalMin(),me:1};
+    const l=DEMO.map(d=>({nick:d[0],xp:d[1],stamps:d[2],minutes:d[3]})).concat([me]).sort((a,b)=>b[key]-a[key]);
+    $('rankList').innerHTML=l.map(row).join('');
+  }
+}
+
+/* ===== 단지 도감 ===== */
+function rarity(c){ const p=ppy(c); return p>=7000?['전설','#ffb347','✦✦✦']:p>=4000?['희귀','#8b7cf0','✦✦']:p>=2000?['고급','#3ddc97','✦']:['일반','#9a9aab','']; }
+let DEX='all';
+function renderDex(){
+  const got=CX.filter(c=>stamped(c.id));
+  const tiers=['전설','희귀','고급','일반'];
+  const cnt=t=>[got.filter(c=>rarity(c)[0]===t).length, PRICED.filter(c=>rarity(c)[0]===t).length];
+  let list=DEX==='all'?got:got.filter(c=>rarity(c)[0]===DEX);
+  $('dex').innerHTML=`<div class="card"><p style="color:var(--sub);margin-bottom:12px">랜선 임장으로 도장을 찍은 단지가 카드로 모여요. 3.3㎡당 시세에 따라 전설·희귀·고급·일반 등급이 정해져요.</p>
+    <div class="kpis">${tiers.map(t=>{const [a,b]=cnt(t);return `<div class="kpi"><span>${t} 카드</span><b>${a}<small style="color:var(--sub)">/ ${b.toLocaleString()}</small></b></div>`}).join('')}</div>
+    <div class="chips">${['all',...tiers].map(t=>`<button class="chip ${t===DEX?'on':''}" data-x="${t}">${t==='all'?'전체':t}</button>`).join('')}</div></div>
+    <div class="cgrid mt">${list.map(c=>{const [n,col,st]=rarity(c);return `<div class="cx-card" data-cx="${c.id}" style="border:2px solid ${col}"><div class="th"><img loading="lazy" src="${cxThumb(c)}" alt=""><div class="stamp" style="border-color:${col};color:${col}">${n}<br>${st}</div></div><div class="in"><b>${esc(c.name)}</b><div class="loc">${c.sido} ${esc(c.loc)}</div><div class="row"><span>3.3㎡당 <strong>${fmt(ppy(c))}</strong></span><span>${esc(S.cx[c.id].stamp)}</span></div></div></div>`}).join('')||'<div class="empty" style="grid-column:1/-1">아직 모은 카드가 없어요. 단지 영상을 보고 첫 카드를 모아 보세요!</div>'}</div>`;
+  $('dex').querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{DEX=b.dataset.x;renderDex();});
 }
 
 /* ===== 내 일지 ===== */
@@ -684,10 +852,317 @@ function renderMe(){
 }
 $('resetBtn').onclick=()=>{ const b=$('resetBtn'); if(b.dataset.c){ S={nick:S.nick,xp:0,watch:{},cx:{},days:{},badges:{},cupWins:{},guesses:0}; save(); b.textContent='내 기록 초기화'; delete b.dataset.c; toast('초기화했어요'); render(); } else { b.dataset.c=1; b.textContent='한 번 더 누르면 초기화돼요'; } };
 
+
+/* ===== 공통: 시세 지표 ===== */
+const PY=3.3058;
+function lastP(c){ return c.series.length?c.series[c.series.length-1].p:0; }
+function ppy(c){ const p=lastP(c); return p&&c.band?p/(c.band/PY):0; }           // 3.3㎡당 만원
+function chg(c){ const s=c.series; if(s.length<6) return null; const a=s.slice(0,3).map(x=>x.p), b=s.slice(-3).map(x=>x.p);
+  const avg=x=>x.reduce((p,q)=>p+q,0)/x.length; return (avg(b)-avg(a))/avg(a); }
+const PRICED=CX.filter(c=>lastP(c)>0);
+function mission(){ const d=today(); if(!S.ms||S.ms.d!==d) S.ms={d,hilo:0,watch:0,quiz:0,paid:{}}; return S.ms; }
+function missionTick(k,n=1){ const m=mission(); m[k]=(m[k]||0)+n; const goals={hilo:5,watch:1,quiz:1}; if(m[k]>=goals[k]&&!m.paid[k]){ m.paid[k]=1; save(); addXp(30,'🎯 오늘의 미션 완료'); } save(); }
+
+/* ===== 놀이터 허브 ===== */
+function renderPlay(){
+  const m=mission();
+  const ms=[['hilo','「어디가 더 비쌀까」 5번 맞히기',5],['watch','임장 영상 1편 끝까지 보기',1],['quiz','단지에서 「이 집 얼마게」 1번 풀기',1]];
+  $('missions').innerHTML=ms.map(([k,t,g])=>`<div class="mission"><span>${t}</span><span class="${(m[k]||0)>=g?'ok':''}">${Math.min(m[k]||0,g)}/${g} ${(m[k]||0)>=g?'✓ +30 XP':''}</span></div>`).join('');
+  const G=[['hilo','⚖️','어디가 더 비쌀까?','두 단지 중 3.3㎡당 더 비싼 곳은? 몇 판 연속 맞히나 도전',S.hiloBest?`최고 ${S.hiloBest}연승`:''],
+    ['budget','💰','내 돈으로 어디 살까','예산을 넣으면 살 수 있는 수도권 단지를 한눈에',''],
+    ['salary','⏳','월급으로 몇 년?','한 달 저축액으로 그 아파트까지 몇 년 걸리는지 계산',''],
+    ['test','🧭','나의 집 성향 테스트','6문항으로 알아보는 내 집 취향과 딱 맞는 단지',S.testType?S.testType:''],
+    ['cup','🏆','살고 싶은 단지 월드컵','16강 토너먼트로 고르는 내 드림 아파트',''],
+    ['dex','🃏','단지 도감','도장 찍은 단지가 전설·희귀 카드로 모여요',`${CX.filter(c=>stamped(c.id)).length}장 수집`],
+    ['rank','🏅','명예의 전당','XP·도장·시청 시간 회원 순위',''],
+    ['charts','📈','시세 랭킹','1년 상승률·하락률·평당가·거래량 TOP 단지','']];
+  $('playGrid').innerHTML=G.map(([k,e,t,d,b])=>`<div class="pcard" data-go="${k}"><div class="em">${e}</div><b>${t}</b><p>${d}</p>${b?`<span class="best">${esc(b)}</span>`:''}</div>`).join('');
+}
+
+/* ===== 어디가 더 비쌀까 (하이로우) ===== */
+let HL=null;
+function hlPick(exclude){ const pool=PRICED.filter(c=>c.band>=40); let c; do{ c=pool[Math.floor(Math.random()*pool.length)]; }while(exclude&&(c===exclude||Math.abs(ppy(c)-ppy(exclude))/ppy(exclude)<0.04)); return c; }
+function renderHilo(){
+  if(!HL){ const a=hlPick(); HL={a,b:hlPick(a),streak:0,shown:false}; }
+  const {a,b}=HL; const card=(c,side)=>{ const res=HL.shown?(HL.win===side?'win':HL.pick===side?'lose':''):'';
+    return `<div class="hl-card ${res}" data-side="${side}"><img src="${cxThumb(c)}" alt=""><div class="in"><b>${esc(c.name)}</b><div class="m">${c.sido} ${esc(c.loc)} · ${c.built}년 · 대표 ${c.band}㎡</div>
+    <div class="pr">${HL.shown?`3.3㎡당 ${fmt(ppy(c))}`:'3.3㎡당 ???'}</div>${HL.shown?`<div class="m">${c.band}㎡ 최근 중위 ${fmt(lastP(c))}</div>`:''}</div></div>`; };
+  $('hilo').innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px">
+    <div><span class="label">연승</span><div class="big-num" style="font-size:30px">🔥 ${HL.streak}</div></div>
+    <div style="text-align:right"><span class="label">내 최고 기록</span><div style="font-size:20px;font-weight:800">${S.hiloBest||0}연승</div></div></div>
+    <p style="color:var(--sub);margin-bottom:12px">최근 실거래 기준으로 <b style="color:var(--text)">3.3㎡(1평)당 가격이 더 비싼 단지</b>를 고르세요.</p>
+    <div class="hilo">${card(a,'a')}<div class="mid">VS</div>${card(b,'b')}</div>
+    <div style="text-align:center;margin-top:16px" id="hlNext"></div>`;
+  if(!HL.shown){ $('hilo').querySelectorAll('[data-side]').forEach(el=>el.onclick=()=>{
+      const side=el.dataset.side; HL.pick=side; HL.win=ppy(a)>=ppy(b)?'a':'b'; HL.shown=true;
+      if(side===HL.win){ HL.streak++; addXp(5,'정답'); missionTick('hilo'); if(HL.streak>(S.hiloBest||0)){ S.hiloBest=HL.streak; save(); } }
+      else { HL.over=true; }
+      renderHilo(); }); }
+  else if(HL.over){ $('hlNext').innerHTML=`<p style="margin-bottom:10px;font-size:16px"><b>${HL.streak}연승</b>에서 끝! ${HL.streak>=(S.hiloBest||0)&&HL.streak>0?'🎉 최고 기록이에요':''}</p>
+      <button class="btn" id="hlAgain">다시 도전</button> <button class="btn ghost" id="hlShare">기록 자랑하기</button>`;
+    $('hlAgain').onclick=()=>{HL=null;renderHilo();};
+    $('hlShare').onclick=()=>copy(`⚖️ 손품협회 「어디가 더 비쌀까?」\n${HL.streak}연승 (최고 ${S.hiloBest||0}연승)\n수도권 아파트 시세 감, 너는 몇 연승?\n${location.href.split('#')[0]}`); }
+  else { $('hlNext').innerHTML='<button class="btn" id="hlGo">다음 대결 ›</button>'; $('hlGo').onclick=()=>{ const keep=HL.win==='a'?a:b; HL={a:keep,b:hlPick(keep),streak:HL.streak,shown:false}; renderHilo(); }; }
+}
+
+/* ===== 내 돈으로 어디 살까 ===== */
+let BUD={v:6,sido:'전체'};
+function renderBudget(){
+  const box=$('budget'); const lim=BUD.v*10000;
+  const list=PRICED.filter(c=>lastP(c)<=lim&&(BUD.sido==='전체'||c.sido===BUD.sido)).sort((x,y)=>lastP(y)-lastP(x));
+  const bySgg={}; list.forEach(c=>{ const k=c.sido+' '+c.loc.split(' ').filter(w=>/[시군구]$/.test(w)).join(' '); bySgg[k]=(bySgg[k]||0)+1; });
+  const topS=Object.entries(bySgg).sort((a,b)=>b[1]-a[1]).slice(0,8);
+  box.innerHTML=`<div class="card"><div class="field"><span>내 예산</span><input type="number" id="budIn" min="0.5" step="0.5" value="${BUD.v}" style="width:120px"><span>억 원</span>
+    <select id="budS">${['전체','서울','경기','인천'].map(x=>`<option ${x===BUD.sido?'selected':''}>${x}</option>`).join('')}</select></div>
+    <p class="hint">단지마다 가장 많이 거래된 면적의 최근 월 중위가로 비교해요. 대출·세금은 계산에 넣지 않았어요.</p></div>
+    <div class="grid2 mt"><div class="card"><div class="sec-title"><span class="bar"></span>${BUD.v}억으로 살 수 있는 단지 <span style="color:var(--accent);margin-left:6px">${list.length.toLocaleString()}곳</span></div>
+      <div class="rowlist">${list.slice(0,30).map((c,i)=>`<div class="rr" data-cx="${c.id}"><b style="color:${i<3?'var(--accent)':'var(--sub)'}">${i+1}</b><span><b>${esc(c.name)}</b><br><small>${c.sido} ${esc(c.loc)} · ${c.band}㎡ · ${c.built}년</small></span><b>${fmt(lastP(c))}</b></div>`).join('')||'<div class="empty">이 예산으로는 아직 없어요. 예산을 올려 보세요.</div>'}</div>
+      ${list.length>30?`<p class="hint">비싼 순으로 30곳만 보여 줘요. 「단지 찾기」에서 더 볼 수 있어요.</p>`:''}</div>
+    <div><div class="card"><div class="sec-title"><span class="bar"></span>살 수 있는 단지가 많은 동네</div>${topS.map(([k,n])=>`<div class="region-bars"><div class="row" style="grid-template-columns:150px 1fr 54px"><span style="font-size:13px">${esc(k)}</span><div class="progress"><i style="width:${n/topS[0][1]*100}%"></i></div><span class="right" style="color:var(--sub)">${n}곳</span></div></div>`).join('')||'<div class="empty">-</div>'}</div>
+    <div class="card mt" style="text-align:center"><p style="color:var(--sub)">예산 안에서 가장 비싼 단지</p><div style="font-size:22px;font-weight:900;margin:6px 0">${list[0]?esc(list[0].name):'-'}</div>
+    <button class="btn ghost" id="budShare">결과 공유하기</button></div></div></div>`;
+  $('budIn').onchange=e=>{ BUD.v=Math.max(0.5,+e.target.value||1); renderBudget(); };
+  $('budS').onchange=e=>{ BUD.sido=e.target.value; renderBudget(); };
+  $('budShare').onclick=()=>copy(`💰 내 예산 ${BUD.v}억으로 살 수 있는 수도권 아파트는 ${list.length.toLocaleString()}곳!\n그중 제일 비싼 곳은 ${list[0]?list[0].name:'없음'}\n너는 어디까지 가능해? ${location.href.split('#')[0]}`);
+}
+
+/* ===== 월급으로 몇 년? ===== */
+let SAL={m:200,pick:null};
+const ICON=['래미안원베일리','아크로리버파크','잠실엘스','헬리오시티','올림픽파크포레온','마포래미안푸르지오4단지','광교중흥에스클래스','송도더샵퍼스트파크F14BL','상계주공7(고층)','구월힐스테이트1단지'];
+function renderSalary(){
+  const icons=ICON.map(n=>PRICED.find(c=>c.name===n)).filter(Boolean);
+  const yrs=c=>lastP(c)/(SAL.m*12);
+  const rows=(SAL.pick?[CX[SAL.pick]]:[]).concat(icons.filter(c=>!SAL.pick||c.id!==SAL.pick));
+  $('salary').innerHTML=`<div class="card"><div class="field"><span>한 달에 모을 수 있는 돈</span><input type="number" id="salIn" min="10" step="10" value="${SAL.m}" style="width:120px"><span>만 원</span></div>
+    <div class="field mt"><input id="salQ" placeholder="궁금한 단지 이름 (예: 송도, 은마)" style="flex:1;min-width:200px"></div><div id="salHits" class="rowlist"></div></div>
+    <div class="card mt"><div class="sec-title"><span class="bar"></span>한 푼도 안 쓰고 모으면…</div>
+    <div class="rowlist">${rows.map(c=>{ const y=yrs(c); return `<div class="rr" data-cx="${c.id}" style="grid-template-columns:1fr auto"><span><b>${esc(c.name)}</b><br><small>${c.band}㎡ 최근 중위 ${fmt(lastP(c))}</small></span><span style="text-align:right"><b style="font-size:20px;color:${y>50?'var(--bad)':y>20?'var(--mid)':'var(--good)'}">${y>=1?Math.round(y)+'년':Math.round(y*12)+'개월'}</b>${y>80?'<br><small>환생 필요 💀</small>':''}</span></div>`; }).join('')}</div>
+    <button class="btn ghost mt" id="salShare">결과 공유하기</button></div>`;
+  $('salIn').onchange=e=>{ SAL.m=Math.max(10,+e.target.value||10); renderSalary(); };
+  $('salQ').oninput=e=>{ const q=e.target.value.replace(/\s/g,''); $('salHits').innerHTML=q.length<2?'':PRICED.filter(c=>(c.name+c.loc).replace(/\s/g,'').includes(q)).slice(0,6).map(c=>`<div class="rr" data-sal="${c.id}" style="grid-template-columns:1fr auto"><span>${esc(c.name)} <small>${esc(c.loc)}</small></span><small>선택</small></div>`).join('');
+    $('salHits').querySelectorAll('[data-sal]').forEach(el=>el.onclick=()=>{ SAL.pick=+el.dataset.sal; renderSalary(); }); };
+  $('salShare').onclick=()=>{ const c=rows[0]; copy(`⏳ 월 ${SAL.m}만 원씩 모으면 ${c.name}까지 ${Math.round(yrs(c))}년…\n너는 몇 년? ${location.href.split('#')[0]}`); };
+}
+
+/* ===== 나의 집 성향 테스트 ===== */
+const QS=[
+ {q:'집을 고를 때 가장 먼저 보는 건?',a:[['신축! 커뮤니티와 주차는 기본','new'],['입지! 역까지 걸어서 5분','loc'],['학군! 아이 키우기 좋은 곳','edu'],['가격! 내 예산 안에서 최선','cheap']]},
+ {q:'주로 어디로 출근하세요?',a:[['서울 강남·여의도·도심','서울'],['판교·수원·화성 등 경기 남부','경기'],['인천·송도·청라','인천'],['재택이라 상관없어요','any']]},
+ {q:'단지 크기는?',a:[['3,000세대 넘는 초대단지','big'],['적당한 중대형 단지','mid'],['조용한 나홀로 단지도 OK','small']]},
+ {q:'예산은 어느 정도?',a:[['5억 이하','5'],['5~10억','10'],['10~20억','20'],['20억 이상','99']]},
+ {q:'집은 나에게…',a:[['오래 살 보금자리','live'],['자산을 불리는 투자처','invest'],['둘 다 중요해요','both']]},
+ {q:'주말에 랜선 임장을 한다면?',a:[['신축 아파트 커뮤니티 구경','new'],['재건축 단지 미래 상상','old'],['지도 보며 출퇴근 동선 체크','loc']]}];
+let TS=null;
+const TYPES={new:['🏙️ 얼죽신 실거주파','새 아파트의 편리함을 포기 못 하는 타입. 커뮤니티·주차·조경이 곧 삶의 질!'],
+ loc:['🚇 역세권 실속파','시간이 곧 돈. 출퇴근 동선이 짧아야 마음이 편한 타입.'],
+ edu:['🎒 학군 전략가','아이 교육과 동네 분위기를 가장 먼저 보는 신중한 타입.'],
+ cheap:['💡 가성비 사냥꾼','같은 돈이면 더 넓게, 더 싸게. 숨은 알짜를 찾아내는 타입.'],
+ old:['🏗️ 재건축 몽상가','낡은 단지에서 미래 가치를 보는 장기 투자 타입.']};
+function renderTest(){
+  const box=$('ptest');
+  if(!TS) TS={i:0,ans:[]};
+  if(TS.i<QS.length){ const q=QS[TS.i];
+    box.innerHTML=`<div class="card" style="max-width:640px;margin:0 auto"><span class="label">${TS.i+1} / ${QS.length}</span><div class="progress" style="margin:8px 0 16px"><i style="width:${TS.i/QS.length*100}%"></i></div>
+      <h2 style="font-size:22px;letter-spacing:-.5px">${q.q}</h2>${q.a.map((a,j)=>`<button class="qopt" data-j="${j}">${a[0]}</button>`).join('')}</div>`;
+    box.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{ TS.ans.push(q.a[+b.dataset.j][1]); TS.i++; renderTest(); }); return; }
+  const [pri,work,size,bud,goal,week]=TS.ans;
+  let key=pri; if(pri==='new'&&week==='old') key='old'; if(goal==='invest'&&week==='old') key='old';
+  const [tn,td]=TYPES[key]; S.testType=tn; save();
+  const lim=+bud*10000, yr=new Date().getFullYear();
+  let pool=PRICED.filter(c=>lastP(c)<=lim&&(work==='any'||c.sido===work));
+  const score=c=>{ let s=0; const age=yr-c.built;
+    if(key==='new') s+=Math.max(0,15-age)*3; if(key==='old') s+=age>=30?40:0; if(key==='cheap') s+=(lim-lastP(c))/lim*30;
+    if(key==='loc'||key==='edu') s+=Math.min(c.cnt,200)/5;
+    if(size==='big') s+=Math.min(c.cnt,300)/6; if(size==='small') s+=c.cnt<40?15:0;
+    if(goal==='invest'){ const g=chg(c); if(g!=null) s+=g*200; }
+    s+=c.videos.length*3; return s; };
+  pool=pool.map(c=>[c,score(c)]).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0]);
+  box.innerHTML=`<div class="card" style="max-width:720px;margin:0 auto;text-align:center"><span class="label">나의 집 성향은</span><h2 style="font-size:30px;margin:8px 0;letter-spacing:-1px">${tn}</h2><p style="color:#c8c8d4">${td}</p>
+    <div class="sec-title mt" style="justify-content:center">이런 단지가 잘 맞아요</div>
+    <div class="cgrid" style="text-align:left">${pool.map(c=>`<div class="cx-card" data-cx="${c.id}"><div class="th"><img src="${cxThumb(c)}" alt=""></div><div class="in"><b>${esc(c.name)}</b><div class="loc">${c.sido} ${esc(c.loc)} · ${c.built}년</div><div class="row"><span>${c.band}㎡ <strong>${fmt(lastP(c))}</strong></span></div></div></div>`).join('')||'<div class="empty">조건에 맞는 단지가 없어요. 예산을 바꿔 다시 해 보세요.</div>'}</div>
+    <div style="margin-top:16px;display:flex;gap:8px;justify-content:center"><button class="btn" id="tsShare">결과 공유하기</button><button class="btn ghost" id="tsAgain">다시 하기</button></div></div>`;
+  if(!S.testDone){ S.testDone=1; save(); addXp(20,'성향 테스트'); }
+  $('tsAgain').onclick=()=>{TS=null;renderTest();};
+  $('tsShare').onclick=()=>copy(`🧭 나의 집 성향은 「${tn}」\n${td}\n추천 단지: ${pool.map(c=>c.name).join(', ')}\n너도 해 봐 👉 ${location.href.split('#')[0]}`);
+}
+
+/* ===== 시세 랭킹 ===== */
+let CH={tab:'up',sido:'전체'};
+function renderCharts(){
+  const base=PRICED.filter(c=>CH.sido==='전체'||c.sido===CH.sido);
+  let list, val;
+  if(CH.tab==='up'||CH.tab==='down'){ list=base.filter(c=>chg(c)!=null&&c.cnt>=20); list.sort((a,b)=>CH.tab==='up'?chg(b)-chg(a):chg(a)-chg(b)); val=c=>`<b style="color:${chg(c)>=0?'var(--bad)':'var(--good)'}">${chg(c)>=0?'▲':'▼'} ${Math.abs(chg(c)*100).toFixed(1)}%</b>`; }
+  if(CH.tab==='ppy'){ list=[...base].sort((a,b)=>ppy(b)-ppy(a)); val=c=>`<b>${fmt(ppy(c))}</b>`; }
+  if(CH.tab==='cnt'){ list=[...base].sort((a,b)=>b.cnt-a.cnt); val=c=>`<b>${c.cnt}건</b>`; }
+  const tabs=[['up','📈 1년 상승률'],['down','📉 1년 하락률'],['ppy','💎 3.3㎡당 최고가'],['cnt','🔥 거래량']];
+  $('charts').innerHTML=`<div class="card"><div class="chips">${tabs.map(([k,t])=>`<button class="chip ${k===CH.tab?'on':''}" data-t="${k}">${t}</button>`).join('')}</div>
+    <div class="chips mt">${['전체','서울','경기','인천'].map(x=>`<button class="chip ${x===CH.sido?'on':''}" data-s="${x}">${x}</button>`).join('')}</div>
+    <p class="hint">상승·하락률은 대표 면적의 처음 3개월과 최근 3개월 평균 중위가를 비교했어요(최근 1년 거래 20건 이상 단지). 데이터 기준일 ${esc(D.updated)}.</p>
+    <div class="rowlist mt">${list.slice(0,30).map((c,i)=>`<div class="rr" data-cx="${c.id}"><b style="color:${i<3?'var(--accent)':'var(--sub)'}">${i+1}</b><span><b>${esc(c.name)}</b><br><small>${c.sido} ${esc(c.loc)} · ${c.band}㎡ ${fmt(lastP(c))}</small></span>${val(c)}</div>`).join('')}</div></div>`;
+  $('charts').querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{CH.tab=b.dataset.t;renderCharts();});
+  $('charts').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{CH.sido=b.dataset.s;renderCharts();});
+}
+
+/* ===== 안내 문서 ===== */
+let docSel='intro';
+function renderAbout(){
+  const D2={
+   intro:`<h2>손품협회 소개</h2><p>손품협회는 수도권 아파트를 집에서 둘러보는 랜선 임장 놀이터예요. 국토교통부에 신고된 실거래 자료로 단지별 시세 흐름을 보여 주고, 유튜브에 공개된 임장·단지 리뷰 영상을 단지별로 모아 보여 줍니다.</p>
+    <h3>할 수 있는 것</h3><ul><li>단지별 실거래 시세 그래프와 최근 거래 확인</li><li>임장 영상 시청, 도장 모으기, 임장 지도 채우기</li><li>어디가 더 비쌀까, 내 예산으로 살 수 있는 단지, 월급으로 몇 년, 집 성향 테스트, 단지 월드컵 같은 놀거리</li><li>1년 상승률·하락률·평당가·거래량 시세 랭킹</li></ul>
+    <h3>데이터 출처</h3><p>실거래가: 국토교통부 실거래가 공개시스템(아파트 매매, 계약일 기준). 실거래가 정보는 법적 효력이 없는 참고용이며, 투자 판단의 근거로 쓰지 마세요. 영상: 유튜브 각 채널(저작권은 각 채널에 있음). 지도: 카카오맵 또는 OpenStreetMap.</p>`,
+   privacy:`<h2>개인정보처리방침</h2><p>손품협회(이하 "사이트")는 회원가입을 받지 않으며 이름·연락처 등 개인정보를 서버에 수집하거나 저장하지 않습니다.</p>
+    <h3>1. 이용 기록의 저장</h3><p>시청 기록, 도장, 점수 등은 이용자 브라우저의 로컬 저장소(localStorage)에 저장됩니다. 서비스 운영을 위해 브라우저마다 만들어지는 임의 번호와 닉네임, 방문 화면·단지 조회·영상 재생·검색어·유입 사이트·기기 종류 같은 이용 통계가 서버에 저장되며, IP 주소는 저장하지 않습니다. 이용 통계는 400일 뒤 자동 삭제됩니다.</p>
+    <h3>2. 게시물과 채팅</h3><p>라운지 글·댓글과 채팅은 다른 이용자에게 공개되며 서버에 저장됩니다. 도배 방지를 위해 접속 주소를 되돌릴 수 없게 바꾼 값을 함께 저장합니다. 욕설·광고·개인정보가 담긴 글은 운영자가 숨길 수 있습니다.</p>
+    <h3>3. 쿠키와 광고</h3><p>사이트는 Google 애드센스 등 제3자 광고를 게재할 수 있습니다. Google을 포함한 제3자 공급업체는 쿠키를 사용해 이용자의 이 사이트 및 다른 사이트 방문 기록을 바탕으로 광고를 게재할 수 있습니다. 이용자는 Google 광고 설정(adssettings.google.com)에서 맞춤 광고를 해제할 수 있습니다.</p>
+    <h3>4. 외부 서비스</h3><p>영상 재생에는 YouTube, 지도 표시에는 카카오맵 또는 OpenStreetMap이 쓰이며, 각 서비스의 개인정보 정책이 적용됩니다.</p>
+    <h3>5. 문의</h3><p>개인정보 관련 문의는 사이트 운영자 이메일로 보내 주세요.</p><p class="hint">시행일: ${esc(D.updated)}</p>`,
+   terms:`<h2>이용 안내</h2><p>사이트의 시세·거래 정보는 국토교통부 공개 자료를 가공한 참고용 정보로, 정확성이나 최신성을 보장하지 않습니다. 부동산 거래·투자 결정은 공인중개사 등 전문가와 상담하고 공식 자료를 직접 확인한 뒤 하세요.</p>
+    <p>사이트에 표시되는 유튜브 영상의 저작권은 각 채널에 있으며, 사이트는 유튜브의 공식 퍼가기 기능으로만 영상을 보여 줍니다. 영상 노출을 원하지 않는 채널 운영자는 운영자에게 알려 주시면 내려 드립니다.</p>`};
+  $('about').innerHTML=`<div class="chips" style="margin-bottom:12px">${[['intro','사이트 소개'],['privacy','개인정보처리방침'],['terms','이용 안내']].map(([k,t])=>`<button class="chip ${k===docSel?'on':''}" data-d="${k}">${t}</button>`).join('')}</div>${D2[docSel]}`;
+  $('about').querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{docSel=b.dataset.d;renderAbout();});
+}
+
+
+/* ===== 서버 연결 (Cloudflare Functions) ===== */
+if(!S.vid){ S.vid=Math.random().toString(36).slice(2,10)+Date.now().toString(36); save(); }
+let ONLINE=null;
+async function api(path,opt={}){
+  if(location.protocol==='file:') throw new Error('offline');
+  const r=await fetch('/api/'+path,{method:opt.method||'GET',headers:{'content-type':'application/json'},body:opt.body?JSON.stringify({vid:S.vid,nick:S.nick,...opt.body}):undefined});
+  const j=await r.json().catch(()=>({error:'서버 응답 오류'}));
+  if(!r.ok) throw Object.assign(new Error(j.error||'오류'),{status:r.status});
+  return j;
+}
+function track(type,target='',extra=''){
+  if(location.protocol==='file:') return; try{ if(localStorage.getItem('sonpum_admin')) return; }catch(e){}
+  try{ fetch('/api/track',{method:'POST',keepalive:true,headers:{'content-type':'application/json'},body:JSON.stringify({vid:S.vid,type,target:String(target).slice(0,80),extra:String(extra).slice(0,80)})}).catch(()=>{}); }catch(e){}
+}
+function trackVisit(){ if(location.protocol==='file:') return; try{ if(sessionStorage.getItem('sp_v')) return; sessionStorage.setItem('sp_v','1'); }catch(e){}
+  let ref=''; try{ ref=document.referrer?new URL(document.referrer).hostname.replace(/^www\./,''):''; if(ref===location.hostname) ref=''; }catch(e){}
+  const device=/Mobi|Android|iPhone/i.test(navigator.userAgent)?'모바일':/iPad|Tablet/i.test(navigator.userAgent)?'태블릿':'PC';
+  try{ if(localStorage.getItem('sonpum_admin')) return; }catch(e){}
+  fetch('/api/track',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({vid:S.vid,type:'visit',ref:ref||'직접 방문',device})}).catch(()=>{}); }
+const OFF_MSG='<div class="offline">채팅·라운지·투표는 사이트를 Cloudflare에 올리고 D1 데이터베이스를 연결하면 열려요. (README 참고)</div>';
+let STATS=null;
+async function refreshStats(){ try{ STATS=await api('stats'); ONLINE=true; }catch(e){ ONLINE=false; } if(cur==='home') renderKpis(); updateChatFab(); }
+async function sendVisit(){ try{ await api('visit',{method:'POST',body:{}}); }catch(e){} }
+function ago(t){ const s=(Date.now()-t)/1000; if(s<60) return '방금'; if(s<3600) return Math.floor(s/60)+'분 전'; if(s<86400) return Math.floor(s/3600)+'시간 전'; return new Date(t).toLocaleDateString('ko-KR',{month:'numeric',day:'numeric'}); }
+
+/* ===== 홈 상단 ===== */
+function renderKpis(){
+  const st=STATS; const v=(x)=>st?Number(x).toLocaleString():'–';
+  $('kpis').innerHTML=[['회원',v(st&&st.members),st&&st.todayMembers?`+${st.todayMembers}`:''],['오늘 방문',v(st&&st.todayVisitors),''],['라운지 글',v(st&&st.posts),''],['지금 채팅 중',v(st&&st.chatting),'']]
+    .map(([a,b,c])=>`<div class="kpi"><span>${a}</span><b>${b}${c?`<small>${c}</small>`:''}</b></div>`).join('');
+}
+function weekDays(){ const d=new Date(); const dow=(d.getDay()+6)%7; const out=[]; for(let i=0;i<7;i++){ const x=new Date(d); x.setDate(d.getDate()-dow+i); out.push(x); } return out; }
+function renderHomeTop(){
+  const d=new Date(); $('todayLbl').textContent=d.toLocaleDateString('ko-KR',{month:'long',day:'numeric',weekday:'long'});
+  renderKpis();
+  const wk=weekDays(), names=['월','화','수','목','금','토','일'], t=today();
+  const cnt=wk.filter(x=>S.days[today(x)]).length;
+  $('eventCard').innerHTML=`<span class="tag">EVENT · 이번 주</span><h3>매일 랜선 임장 출석</h3><p>하루 한 번 출석하고 7일을 채우면 「개근 손품러」 배지를 드려요. 출석만 해도 10 XP!</p>
+    <div class="week">${wk.map((x,i)=>`<i class="${S.days[today(x)]?'on':''} ${today(x)===t?'today':''}">${names[i]}<b>${x.getDate()}</b></i>`).join('')}</div>
+    <div style="display:flex;justify-content:space-between;align-items:center"><span style="color:var(--sub);font-size:13px">${cnt}/7 출석</span>
+    <button class="btn sm" id="attBtn" ${S.days[t]?'disabled':''}>${S.days[t]?'오늘 출석 완료 ✓':'오늘 출석하기'}</button></div>`;
+  $('attBtn').onclick=()=>{ if(S.days[t]) return; S.days[t]=1; save(); if(weekDays().every(x=>S.days[today(x)])) S.badges.attend7=1; addXp(10,'출석'); renderHomeTop(); };
+  $('guide').innerHTML=[['🧭','처음이라면 여기부터','손품협회 사용법','about'],['🎬','안 본 영상 보러가기','이런 임장 영상도 있었네','videos'],['🔍','나는 어떤 손품러?','1분 집 성향 테스트','test'],['⚖️','어디가 더 비쌀까?','시세 감 연승 도전','hilo']]
+    .map(([ic,t1,t2,k])=>`<div data-go="${k}" ${k==='about'?'data-doc="intro"':''}><span class="ic">${ic}</span><span><b>${t1}</b><small>${t2}</small></span></div>`).join('');
+  if(!document.querySelector('.guide [data-go="videos"]').dataset.bound){ document.querySelector('.guide [data-go="videos"]').addEventListener('click',()=>{ vFilter='unseen'; }); document.querySelector('.guide [data-go="videos"]').dataset.bound=1; }
+  renderPoll(); loadHomeLounge();
+}
+async function renderPoll(){
+  const box=$('poll'); if(ONLINE===false||location.protocol==='file:'){ box.innerHTML=OFF_MSG; return; }
+  try{ const p=await api('poll?vid='+encodeURIComponent(S.vid)); drawPoll(p); }catch(e){ box.innerHTML=OFF_MSG; }
+}
+function drawPoll(p){
+  const box=$('poll'); const total=p.counts.reduce((a,b)=>a+b,0); const voted=p.mine!=null;
+  box.innerHTML=`<p style="font-weight:800;font-size:16px;margin-bottom:4px">${esc(p.question)}</p><small style="color:var(--sub)">${total.toLocaleString()}명 참여</small>`+
+    p.options.map((o,i)=>{ const pc=total?Math.round(p.counts[i]/total*100):0; return `<button data-c="${i}" class="${p.mine===i?'mine':''}" ${voted?'disabled':''}><i style="width:${voted?pc:0}%"></i><span>${esc(o)}</span>${voted?`<em>${pc}%</em>`:''}</button>`; }).join('');
+  if(!voted) box.querySelectorAll('[data-c]').forEach(b=>b.onclick=async()=>{ try{ const r=await api('poll',{method:'POST',body:{choice:+b.dataset.c}}); drawPoll(r); addXp(5,'투표'); }catch(e){ toast(e.message); } });
+}
+async function loadHomeLounge(){
+  const box=$('homeLounge'); if(location.protocol==='file:'){ box.innerHTML=OFF_MSG; return; }
+  try{ const r=await api('posts'); box.innerHTML=r.posts.slice(0,5).map(postRow).join('')||'<div class="empty">아직 글이 없어요. 첫 임장 후기를 남겨 보세요!</div>'; bindPostRows(box); }catch(e){ box.innerHTML=OFF_MSG; }
+}
+function postRow(p){ return `<div class="post-row" data-post="${p.id}"><span class="c">${esc(p.cat)}</span><span><b>${esc(p.title)}</b> ${p.comments?`<span style="color:var(--accent)">[${p.comments}]</span>`:''}<br><small>${esc(p.nick)} · ${ago(p.created)} · 조회 ${p.views} · 👍 ${p.likes}</small></span><small>›</small></div>`; }
+function bindPostRows(box){ box.querySelectorAll('[data-post]').forEach(el=>el.onclick=()=>{ LG={view:'post',id:+el.dataset.post,cat:LG.cat}; go('lounge'); }); }
+
+/* ===== 라운지 ===== */
+let LG={view:'list',cat:'',page:0};
+const LCATS=['자유','임장후기','질문','시세토론','청약·분양'];
+async function renderLounge(){
+  const box=$('lounge');
+  if(location.protocol==='file:'){ box.innerHTML=`<div class="card">${OFF_MSG}</div>`; return; }
+  if(LG.view==='write'){
+    box.innerHTML=`<div class="card form" style="max-width:760px"><div class="sec-title"><span class="bar"></span>글쓰기</div>
+      <select id="wCat">${LCATS.map(c=>`<option ${c===(LG.cat||'자유')?'selected':''}>${c}</option>`).join('')}</select>
+      <input id="wTitle" maxlength="60" placeholder="제목 (예: 송도 더샵퍼스트파크 랜선 임장 후기)">
+      <textarea id="wBody" maxlength="3000" placeholder="임장 후기, 궁금한 점, 시세 이야기를 자유롭게 남겨 주세요. 욕설·광고·개인정보는 삭제될 수 있어요."></textarea>
+      <div style="display:flex;justify-content:space-between;align-items:center"><small style="color:var(--sub)">글쓴이: ${esc(S.nick||'익명')}</small><span><button class="btn ghost" id="wCancel">취소</button> <button class="btn" id="wOk">올리기</button></span></div></div>`;
+    $('wCancel').onclick=()=>{LG.view='list';renderLounge();};
+    $('wOk').onclick=async()=>{ try{ const r=await api('posts',{method:'POST',body:{cat:$('wCat').value,title:$('wTitle').value,body:$('wBody').value}});
+      if(!S.badges.writer){ S.badges.writer=1; save(); } addXp(20,'라운지 글쓰기'); LG={view:'post',id:r.id,cat:LG.cat}; renderLounge(); refreshStats(); }catch(e){ toast(e.message); } };
+    return; }
+  if(LG.view==='post'){
+    box.innerHTML='<div class="card"><div class="empty">불러오는 중…</div></div>';
+    try{ const {post,comments}=await api('posts/'+LG.id);
+      box.innerHTML=`<div class="card" style="max-width:860px"><span class="label" style="cursor:pointer" id="pBack">‹ 라운지</span>
+        <div style="margin-top:10px"><span class="tag2 red">${esc(post.cat)}</span></div><h2 style="font-size:24px;letter-spacing:-.6px;margin:8px 0">${esc(post.title)}</h2>
+        <small style="color:var(--sub)">${esc(post.nick)} · ${ago(post.created)} · 조회 ${post.views}</small>
+        <div style="white-space:pre-wrap;line-height:1.75;margin:18px 0;font-size:15px">${esc(post.body)}</div>
+        <button class="btn ghost sm" id="pLike">👍 공감 ${post.likes}</button>
+        <div class="sec-title mt"><span class="bar"></span>댓글 ${comments.length}</div>
+        ${comments.map(c=>`<div class="cmt"><b>${esc(c.nick)}</b><small>${ago(c.created)}</small><div style="margin-top:3px;white-space:pre-wrap">${esc(c.body)}</div></div>`).join('')||'<div class="empty" style="padding:14px 0">첫 댓글을 남겨 보세요</div>'}
+        <div class="chat-in" style="padding:12px 0 0;border:none"><input id="cIn" maxlength="500" placeholder="댓글 쓰기"><button class="btn sm" id="cOk">등록</button></div></div>`;
+      $('pBack').onclick=()=>{LG.view='list';renderLounge();};
+      $('pLike').onclick=async()=>{ try{ await api('posts/'+post.id+'/like',{method:'POST',body:{}}); renderLounge(); }catch(e){ toast(e.message); } };
+      $('cOk').onclick=async()=>{ try{ await api('posts/'+post.id+'/comments',{method:'POST',body:{body:$('cIn').value}}); addXp(5,'댓글'); renderLounge(); }catch(e){ toast(e.message); } };
+      $('cIn').onkeydown=e=>{ if(e.key==='Enter') $('cOk').click(); };
+    }catch(e){ box.innerHTML=`<div class="card">${e.status===503?OFF_MSG:`<div class="empty">${esc(e.message)}</div>`}</div>`; }
+    return; }
+  box.innerHTML=`<div class="card"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
+    <div class="chips">${['',...LCATS].map(c=>`<button class="chip ${c===LG.cat?'on':''}" data-lc="${c}">${c||'전체'}</button>`).join('')}</div><button class="btn sm" id="lWrite">✏️ 글쓰기</button></div>
+    <div id="lList" class="mt"><div class="empty">불러오는 중…</div></div>
+    <div style="display:flex;justify-content:center;gap:8px;margin-top:12px"><button class="btn ghost sm" id="lPrev">이전</button><button class="btn ghost sm" id="lNext">다음</button></div></div>`;
+  box.querySelectorAll('[data-lc]').forEach(b=>b.onclick=()=>{ LG.cat=b.dataset.lc; LG.page=0; renderLounge(); });
+  $('lWrite').onclick=()=>{ LG.view='write'; renderLounge(); };
+  $('lPrev').onclick=()=>{ if(LG.page>0){ LG.page--; renderLounge(); } };
+  $('lNext').onclick=()=>{ LG.page++; renderLounge(); };
+  try{ const r=await api('posts?page='+LG.page+(LG.cat?'&cat='+encodeURIComponent(LG.cat):''));
+    $('lList').innerHTML=r.posts.map(postRow).join('')||'<div class="empty">아직 글이 없어요. 첫 글의 주인공이 되어 보세요!</div>'; bindPostRows($('lList'));
+  }catch(e){ $('lList').innerHTML=e.status===503||e.message==='offline'?OFF_MSG:`<div class="empty">${esc(e.message)}</div>`; }
+}
+
+/* ===== 실시간 채팅 ===== */
+let CHAT={open:false,room:'전체',last:0,timer:null,rooms:['전체','서울','경기','인천']};
+function updateChatFab(){ $('chatCnt').textContent=STATS&&STATS.chatting?`· ${STATS.chatting}명`:''; }
+function drawRooms(){ $('chatRooms').innerHTML=CHAT.rooms.map(r=>`<button class="${r===CHAT.room?'on':''}" data-r="${r}">${r}</button>`).join('');
+  $('chatRooms').querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{ CHAT.room=b.dataset.r; CHAT.last=0; $('chatMsgs').innerHTML=''; drawRooms(); pullChat(); }); }
+async function pullChat(){
+  if(!CHAT.open) return;
+  try{ const r=await api('chat?room='+encodeURIComponent(CHAT.room)+'&after='+CHAT.last);
+    const box=$('chatMsgs'); const atBottom=box.scrollHeight-box.scrollTop-box.clientHeight<60;
+    if(!CHAT.last&&!r.messages.length) box.innerHTML='<div class="empty" style="padding:20px 0">첫 메시지를 남겨 보세요 👋</div>';
+    if(r.messages.length&&box.querySelector('.empty')) box.innerHTML='';
+    r.messages.forEach(m=>{ const me=S.vid.slice(0,6)===m.vid; const d=document.createElement('div'); d.className='msg'+(me?' me':'');
+      d.innerHTML=`<div class="n">${esc(m.nick)} · ${ago(m.created)}</div><div class="b">${esc(m.body)}</div>`; box.appendChild(d); CHAT.last=Math.max(CHAT.last,m.id); });
+    if(atBottom||r.messages.length) box.scrollTop=box.scrollHeight;
+    $('chatOn').textContent=r.chatting?`최근 5분 ${r.chatting}명 참여`:'';
+  }catch(e){ $('chatMsgs').innerHTML=OFF_MSG; }
+  clearTimeout(CHAT.timer); CHAT.timer=setTimeout(pullChat,document.hidden?10000:3000);
+}
+$('chatFab').onclick=()=>{ CHAT.open=!CHAT.open; $('chatPanel').classList.toggle('on',CHAT.open); if(CHAT.open){ if(!S.nick){ $('nickBg').classList.add('on'); } drawRooms(); CHAT.last=0; $('chatMsgs').innerHTML=''; pullChat(); setTimeout(()=>$('chatIn').focus(),50); } };
+$('chatX').onclick=()=>{ CHAT.open=false; $('chatPanel').classList.remove('on'); };
+$('chatSend').onclick=async()=>{ const t=$('chatIn').value.trim(); if(!t) return; try{ await api('chat',{method:'POST',body:{room:CHAT.room,body:t}}); $('chatIn').value=''; pullChat(); }catch(e){ toast(e.message); } };
+$('chatIn').addEventListener('keydown',e=>{ if(e.key==='Enter'&&!e.isComposing) $('chatSend').click(); });
+
 /* ===== 시작 ===== */
-$('nickOk').onclick=()=>{ S.nick=$('nickIn').value.trim()||'익명의 손품러'; save(); $('nickBg').classList.remove('on'); render(); };
+$('nickOk').onclick=()=>{ S.nick=$('nickIn').value.trim()||'익명의 손품러'; save(); $('nickBg').classList.remove('on'); render(); sendVisit(); };
 $('nickIn').addEventListener('keydown',e=>{ if(e.key==='Enter') $('nickOk').click(); });
+trackVisit();
 go('home');
+refreshStats().then(()=>{ if(S.nick) sendVisit(); if(cur==='home') renderPoll(); });
+setInterval(refreshStats,30000);
 if(!S.nick){ $('nickBg').classList.add('on'); setTimeout(()=>$('nickIn').focus(),50); }
 </script>
 </body>

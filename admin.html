@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>손품협회 관리자 · 통계</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--bg:#0d0d11;--panel:#15151b;--panel2:#1c1c24;--line:#2a2a35;--text:#f2f2f5;--sub:#9a9aab;--dim:#6b6b7b;--accent:#ff4d5e;--violet:#8b7cf0;--good:#3ddc97;--bad:#ff5c6c;--mid:#ffc94d}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:Pretendard,-apple-system,"Malgun Gothic",sans-serif;font-size:14.5px;line-height:1.5}
+button{font-family:inherit;cursor:pointer;border:none}
+.wrap{max-width:1240px;margin:0 auto;padding:24px 20px 60px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.top h1{font-size:22px;letter-spacing:-.5px}
+.top h1 small{font-size:13px;color:var(--sub);font-weight:500;margin-left:8px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{padding:8px 14px;border-radius:99px;background:var(--panel2);color:var(--sub);border:1px solid var(--line);font-weight:700;font-size:13px}
+.chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn{padding:10px 16px;border-radius:10px;background:var(--accent);color:#fff;font-weight:700}
+.btn.ghost{background:#ffffff10;color:var(--text);border:1px solid #ffffff22}
+.btn.sm{padding:5px 10px;font-size:12px;border-radius:8px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+.kpi span{font-size:12px;color:var(--sub);font-weight:600}
+.kpi b{display:block;font-size:26px;letter-spacing:-.8px;margin-top:2px}
+.kpi small{font-size:12px;font-weight:700}
+.up{color:var(--good)} .down{color:var(--bad)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:14px}
+h3{font-size:15px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+h3::before{content:"";width:4px;height:14px;background:var(--accent);border-radius:2px}
+.fig{position:relative;height:230px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--sub);margin-bottom:6px}
+.legend i{display:inline-block;width:10px;height:3px;border-radius:2px;margin-right:5px;vertical-align:middle}
+.tip{position:absolute;pointer-events:none;background:#000d;border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-size:12px;display:none;white-space:nowrap}
+.rk{display:grid;grid-template-columns:24px 1fr auto;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.rk:last-child{border:none}
+.rk .bar{height:4px;background:#26262f;border-radius:4px;margin-top:4px;overflow:hidden}
+.rk .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--violet),var(--accent))}
+.rk .t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rk b{font-variant-numeric:tabular-nums}
+.empty{color:var(--dim);font-size:13px;padding:14px 0;text-align:center}
+.hours{display:flex;align-items:flex-end;gap:3px;height:120px}
+.hours div{flex:1;background:linear-gradient(180deg,var(--accent),var(--violet));border-radius:3px 3px 0 0;min-height:2px;position:relative}
+.hours span{position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);font-size:10px;color:var(--dim)}
+.feed{font-size:13px;max-height:380px;overflow:auto}
+.feed div{display:grid;grid-template-columns:70px 80px 1fr;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}
+.feed small{color:var(--dim)}
+.mod{font-size:13px}
+.mod div{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}
+.mod .h{opacity:.4;text-decoration:line-through}
+.login{max-width:380px;margin:12vh auto}
+.login input{width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:12px;font-size:16px;margin:12px 0;outline:none}
+.demo{background:#ffc94d14;border:1px solid #ffc94d44;color:var(--mid);border-radius:10px;padding:10px 14px;font-size:13px;margin-bottom:14px}
+details summary{cursor:pointer;color:var(--sub);font-size:12.5px;margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:6px}
+td,th{padding:5px 6px;border-bottom:1px solid var(--line);text-align:right}
+td:first-child,th:first-child{text-align:left}
+@media(max-width:900px){.kpis{grid-template-columns:1fr 1fr}.g2,.g3{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div class="tip" id="tip"></div>
+<script src="data.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const N=n=>Number(n||0).toLocaleString();
+const DEMO=new URLSearchParams(location.search).has('demo');
+const VIEWS={home:'홈',map:'임장 지도',list:'단지 찾기',detail:'단지 상세',videos:'영상 피드',lounge:'라운지',play:'부동산 놀이터',charts:'시세 랭킹',rank:'명예의 전당',dex:'단지 도감',me:'내 임장 일지',hilo:'어디가 더 비쌀까',budget:'내 돈으로 어디 살까',salary:'월급으로 몇 년',test:'집 성향 테스트',cup:'단지 월드컵',about:'안내 문서'};
+const TYPES={visit:'방문',view:'화면',cx:'단지',play:'영상',game:'놀이',search:'검색'};
+const VT={}; try{ (window.IMJANG.videos||'').split('\n').forEach(l=>{ const c=l.split('|'); if(c[1]) VT[c[1]]=c[2]; }); }catch(e){}
+let TOKEN=null; try{ TOKEN=localStorage.getItem('sonpum_admin'); }catch(e){}
+let DAYS=7, DATA=null;
+
+async function api(path,opt={}){
+  const r=await fetch('/api/'+path,{method:opt.method||'GET',headers:{'content-type':'application/json','x-admin':TOKEN||''},body:opt.body?JSON.stringify(opt.body):undefined});
+  const j=await r.json().catch(()=>({error:'서버 응답 오류'}));
+  if(!r.ok) throw Object.assign(new Error(j.error||'오류'),{status:r.status}); return j;
+}
+
+function loginView(msg){
+  $('app').innerHTML=`<div class="card login"><h1 style="font-size:20px">손품협회 관리자</h1><p style="color:var(--sub);font-size:13px;margin-top:4px">Cloudflare에 넣은 ADMIN_PASSWORD로 로그인하세요.</p>
+    <input type="password" id="pw" placeholder="관리자 비밀번호" autocomplete="current-password"><button class="btn" style="width:100%" id="go">로그인</button>
+    <p style="color:var(--bad);font-size:13px;margin-top:10px">${esc(msg||'')}</p><p style="margin-top:14px;font-size:12.5px"><a href="?demo=1" style="color:var(--sub)">예시 데이터로 화면 미리 보기 ›</a></p></div>`;
+  const go=async()=>{ try{ const r=await api('admin/login',{method:'POST',body:{password:$('pw').value}}); TOKEN=r.token; try{ localStorage.setItem('sonpum_admin',TOKEN); }catch(e){} load(); }catch(e){ loginView(e.message); } };
+  $('go').onclick=go; $('pw').onkeydown=e=>{ if(e.key==='Enter') go(); }; setTimeout(()=>$('pw').focus(),50);
+}
+
+function demoData(days){
+  const r=(a,b)=>Math.floor(a+Math.random()*(b-a)); const daily=[]; const now=Date.now();
+  for(let i=days-1;i>=0;i--){ const d=new Date(now+9*3600e3-i*86400e3).toISOString().slice(0,10); const v=r(120,260)+(days-i)*6; daily.push({day:d,v,pv:v*r(4,7),play:r(80,200),game:r(60,180),cx:r(150,400)}); }
+  const names=['래미안원베일리','잠실엘스','헬리오시티','송도더샵퍼스트파크F14BL','올림픽파크포레온','광명아크포레자이위브','은마','마포래미안푸르지오4단지','과천위버필드','킨텍스원시티2블럭'];
+  const vids=Object.keys(VT).slice(0,10);
+  const L=(arr,a,b)=>arr.map(k=>({k,n:r(a,b)})).sort((x,y)=>y.n-x.n);
+  return { days, today:{v:daily.at(-1).v,pv:daily.at(-1).pv}, yesterday:{v:daily.at(-2)?.v||0,pv:daily.at(-2)?.pv||0}, daily,
+    topCx:L(names,20,180), topVideos:L(vids,10,90), topViews:L(Object.keys(VIEWS).slice(0,10),50,900), games:L(['hilo','budget','test','salary','cup','dex','charts'],10,300),
+    searches:L(['송도','잠실','은마','동탄','과천','청라','반포'],3,60), refs:L(['직접 방문','google.com','search.naver.com','m.search.naver.com','youtube.com','daum.net'],10,300), devices:L(['모바일','PC','태블릿'],10,400),
+    hours:Array.from({length:24},(_,h)=>({h,n:Math.round((Math.sin((h-6)/24*Math.PI*2)+1.3)*r(20,40))})),
+    recent:Array.from({length:20},(_,i)=>({ts:now-i*r(30e3,300e3),type:['view','cx','play','game','search'][r(0,5)],target:['home','잠실엘스','hilo','송도',vids[0]||''][r(0,5)],extra:''})),
+    members:r(800,1500), newMembers:r(50,200), community:{posts:r(10,60),comments:r(30,200),chat:r(200,900),votes:r(100,500)},
+    posts:[{id:3,cat:'임장후기',nick:'송도러',title:'예시 글: 송도 랜선 임장 후기',created:now-3600e3,comments:2,hidden:0}], chats:[{id:9,room:'인천',nick:'청라주민',body:'예시 채팅입니다',created:now-600e3,hidden:0}] };
+}
+
+async function load(){
+  if(DEMO){ DATA=demoData(DAYS); return draw(); }
+  if(!TOKEN) return loginView();
+  $('app').innerHTML='<div class="empty" style="padding:60px">불러오는 중…</div>';
+  try{ DATA=await api('admin/stats?days='+DAYS); draw(); }
+  catch(e){ if(e.status===403){ TOKEN=null; try{ localStorage.removeItem('sonpum_admin'); }catch(x){} return loginView('다시 로그인해 주세요'); } $('app').innerHTML=`<div class="card login">${esc(e.message)}<br><br><a href="?demo=1" style="color:var(--sub)">예시 화면 보기</a></div>`; }
+}
+
+function delta(a,b){ if(!b) return ''; const d=(a-b)/b*100; return `<small class="${d>=0?'up':'down'}">${d>=0?'▲':'▼'} ${Math.abs(d).toFixed(0)}% 어제 대비</small>`; }
+function rankList(rows,label=x=>x,total){ if(!rows||!rows.length) return '<div class="empty">아직 기록이 없어요</div>'; const mx=Math.max(...rows.map(r=>r.n));
+  return rows.map((r,i)=>`<div class="rk"><span style="color:var(--dim)">${i+1}</span><span class="t" title="${esc(label(r.k))}">${esc(label(r.k))}<div class="bar"><i style="width:${r.n/mx*100}%"></i></div></span><b>${N(r.n)}</b></div>`).join(''); }
+function ago(t){ const s=(Date.now()-t)/1000; return s<60?'방금':s<3600?Math.floor(s/60)+'분 전':s<86400?Math.floor(s/3600)+'시간 전':Math.floor(s/86400)+'일 전'; }
+
+function lineChart(id,rows,series){
+  const el=$(id); const draw=()=>{ const W=el.clientWidth,H=el.clientHeight,P=34; if(!rows.length){ el.innerHTML='<div class="empty">기록 없음</div>'; return; }
+    const mx=Math.max(1,...rows.flatMap(r=>series.map(s=>+r[s.k]||0)))*1.1; const X=i=>P+(W-P-10)*(rows.length===1?0.5:i/(rows.length-1)), Y=v=>H-22-(H-34)*v/mx;
+    let svg=`<svg viewBox="0 0 ${W} ${H}">`;
+    for(let g=0;g<=4;g++){ const v=mx*g/4; svg+=`<line x1="${P}" x2="${W-10}" y1="${Y(v)}" y2="${Y(v)}" stroke="#2a2a35"/><text x="${P-6}" y="${Y(v)+4}" fill="#6b6b7b" font-size="10" text-anchor="end">${v>=1000?Math.round(v/100)/10+'k':Math.round(v)}</text>`; }
+    const step=Math.ceil(rows.length/(W<520?5:10)); rows.forEach((r,i)=>{ if(i%step===0||i===rows.length-1) svg+=`<text x="${X(i)}" y="${H-6}" fill="#6b6b7b" font-size="10" text-anchor="middle">${r.day.slice(5).replace('-','/')}</text>`; });
+    series.forEach(s=>{ svg+=`<polyline fill="none" stroke="${s.c}" stroke-width="2.2" stroke-linejoin="round" points="${rows.map((r,i)=>X(i)+','+Y(+r[s.k]||0)).join(' ')}"/>`; rows.forEach((r,i)=>svg+=`<circle cx="${X(i)}" cy="${Y(+r[s.k]||0)}" r="${rows.length>40?0:3}" fill="${s.c}"/>`); });
+    svg+=`<rect x="0" y="0" width="${W}" height="${H}" fill="transparent" id="${id}_hit"/></svg>`; el.innerHTML=svg;
+    const tip=$('tip'); el.querySelector('#'+id+'_hit').onmousemove=e=>{ const b=el.getBoundingClientRect(); const i=Math.max(0,Math.min(rows.length-1,Math.round((e.clientX-b.left-P)/((W-P-10)/(Math.max(1,rows.length-1)))))); const r=rows[i];
+      tip.style.display='block'; tip.style.left=(e.clientX+12)+'px'; tip.style.top=(e.clientY+12)+'px'; tip.innerHTML=`<b>${r.day}</b><br>`+series.map(s=>`<span style="color:${s.c}">●</span> ${s.n} ${N(r[s.k])}`).join('<br>'); };
+    el.querySelector('#'+id+'_hit').onmouseleave=()=>$('tip').style.display='none'; };
+  draw(); new ResizeObserver(draw).observe(el);
+}
+function dataTable(rows,series){ return `<details><summary>표로 보기</summary><table><tr><th>날짜</th>${series.map(s=>`<th>${s.n}</th>`).join('')}</tr>${rows.map(r=>`<tr><td>${r.day}</td>${series.map(s=>`<td>${N(r[s.k])}</td>`).join('')}</tr>`).join('')}</table></details>`; }
+
+function draw(){
+  const d=DATA; const sum=k=>d.daily.reduce((a,r)=>a+(+r[k]||0),0);
+  const S1=[{k:'v',n:'방문자',c:'#ff4d5e'},{k:'pv',n:'페이지뷰',c:'#8b7cf0'}], S2=[{k:'cx',n:'단지 조회',c:'#3ddc97'},{k:'play',n:'영상 재생',c:'#ffc94d'},{k:'game',n:'놀이 이용',c:'#ff8a65'}];
+  const maxH=Math.max(1,...d.hours.map(h=>h.n)); const H=Array.from({length:24},(_,h)=>(d.hours.find(x=>+x.h===h)||{n:0}).n);
+  $('app').innerHTML=`${DEMO?'<div class="demo">예시 데이터로 그린 미리 보기 화면이에요. 실제 기록이 아닙니다.</div>':''}
+  <div class="top"><h1>손품협회 통계<small>${esc(d.from||'')} ~ 오늘</small></h1>
+    <div class="chips">${[[1,'오늘'],[7,'7일'],[30,'30일'],[90,'90일']].map(([n,t])=>`<button class="chip ${n===DAYS?'on':''}" data-d="${n}">${t}</button>`).join('')}
+    <a class="btn ghost" href="/" style="text-decoration:none;font-size:13px;padding:8px 12px">사이트 ›</a>${DEMO?'':'<button class="btn ghost" id="out" style="font-size:13px;padding:8px 12px">로그아웃</button>'}</div></div>
+  <div class="kpis">
+    <div class="card kpi"><span>오늘 방문자</span><b>${N(d.today.v)}</b>${delta(d.today.v,d.yesterday.v)}</div>
+    <div class="card kpi"><span>오늘 페이지뷰</span><b>${N(d.today.pv)}</b>${delta(d.today.pv,d.yesterday.pv)}</div>
+    <div class="card kpi"><span>기간 방문자 (일별 합)</span><b>${N(sum('v'))}</b><small style="color:var(--sub)">페이지뷰 ${N(sum('pv'))}</small></div>
+    <div class="card kpi"><span>회원 (닉네임 등록)</span><b>${N(d.members)}</b><small class="up">기간 신규 +${N(d.newMembers)}</small></div>
+    <div class="card kpi"><span>영상 재생</span><b>${N(sum('play'))}</b></div>
+    <div class="card kpi"><span>단지 조회</span><b>${N(sum('cx'))}</b></div>
+    <div class="card kpi"><span>놀이 이용</span><b>${N(sum('game'))}</b></div>
+    <div class="card kpi"><span>커뮤니티 (기간)</span><b style="font-size:18px;margin-top:6px">글 ${N(d.community.posts)} · 댓글 ${N(d.community.comments)}</b><small style="color:var(--sub)">채팅 ${N(d.community.chat)} · 투표 ${N(d.community.votes)}</small></div>
+  </div>
+  <div class="g2">
+    <div class="card"><h3>방문 추이</h3><div class="legend">${S1.map(s=>`<span><i style="background:${s.c}"></i>${s.n}</span>`).join('')}</div><div class="fig" id="c1"></div>${dataTable(d.daily,S1)}</div>
+    <div class="card"><h3>이용 추이</h3><div class="legend">${S2.map(s=>`<span><i style="background:${s.c}"></i>${s.n}</span>`).join('')}</div><div class="fig" id="c2"></div>${dataTable(d.daily,S2)}</div>
+  </div>
+  <div class="g3">
+    <div class="card"><h3>많이 본 단지</h3>${rankList(d.topCx)}</div>
+    <div class="card"><h3>많이 재생된 영상</h3>${rankList(d.topVideos,k=>VT[k]||k)}</div>
+    <div class="card"><h3>화면별 조회</h3>${rankList(d.topViews,k=>VIEWS[k]||k)}</div>
+  </div>
+  <div class="g3">
+    <div class="card"><h3>놀이 이용</h3>${rankList(d.games,k=>VIEWS[k]||k)}</div>
+    <div class="card"><h3>단지 검색어</h3>${rankList(d.searches)}</div>
+    <div class="card"><h3>유입 경로</h3>${rankList(d.refs)}</div>
+  </div>
+  <div class="g3">
+    <div class="card"><h3>기기</h3>${rankList(d.devices)}</div>
+    <div class="card" style="grid-column:span 2"><h3>시간대별 화면 조회 (한국시간)</h3><div class="hours">${H.map((n,h)=>`<div style="height:${n/maxH*100}%" title="${h}시 ${n}회"><span>${h%3===0?h:''}</span></div>`).join('')}</div><div style="height:20px"></div></div>
+  </div>
+  <div class="g3">
+    <div class="card"><h3>최근 활동</h3><div class="feed">${d.recent.map(r=>`<div><small>${ago(r.ts)}</small><span>${TYPES[r.type]||r.type}</span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(r.type==='play'?(VT[r.target]||r.target):r.type==='view'||r.type==='game'?(VIEWS[r.target]||r.target):r.target)}</span></div>`).join('')||'<div class="empty">기록 없음</div>'}</div></div>
+    <div class="card"><h3>라운지 최근 글</h3><div class="mod">${d.posts.map(p=>`<div><span class="${p.hidden?'h':''}"><b>[${esc(p.cat)}]</b> ${esc(p.title)}<br><small style="color:var(--dim)">${esc(p.nick)} · ${ago(p.created)} · 댓글 ${p.comments}</small></span><button class="btn ghost sm" data-mod="posts/${p.id}/${p.hidden?'show':'hide'}">${p.hidden?'다시 보이기':'숨기기'}</button></div>`).join('')||'<div class="empty">글 없음</div>'}</div></div>
+    <div class="card"><h3>최근 채팅</h3><div class="mod">${d.chats.map(c=>`<div><span class="${c.hidden?'h':''}"><small style="color:var(--dim)">[${esc(c.room)}] ${esc(c.nick)} · ${ago(c.created)}</small><br>${esc(c.body)}</span><button class="btn ghost sm" data-mod="chat/${c.id}/${c.hidden?'show':'hide'}">${c.hidden?'다시 보이기':'숨기기'}</button></div>`).join('')||'<div class="empty">채팅 없음</div>'}</div></div>
+  </div>
+  <p style="color:var(--dim);font-size:12px;margin-top:6px">방문자는 브라우저마다 만들어지는 임의 번호 기준이라 같은 사람이 다른 기기로 오면 따로 세져요. 기간 방문자는 일별 방문자의 합이에요. 관리자로 로그인한 브라우저는 통계에서 빠져요. 기록은 400일 뒤 자동 삭제돼요.</p>`;
+  lineChart('c1',d.daily,S1); lineChart('c2',d.daily,S2);
+  document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{ DAYS=+b.dataset.d; load(); });
+  if($('out')) $('out').onclick=()=>{ TOKEN=null; try{ localStorage.removeItem('sonpum_admin'); }catch(e){} loginView(); };
+  document.querySelectorAll('[data-mod]').forEach(b=>b.onclick=async()=>{ if(DEMO) return; try{ await api('admin/'+b.dataset.mod,{method:'POST'}); load(); }catch(e){ alert(e.message); } });
+}
+load();
+}
+</script>
+</body>
+</html>
