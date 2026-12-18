@@ -15,7 +15,7 @@ import sys
 import time
 from collections import Counter, defaultdict
 
-import requests
+import requests; from contextlib import suppress
 
 BASE = "https://rt.molit.go.kr"
 SIDO = [("11000", "서울특별시", "서울"), ("41000", "경기도", "경기"), ("28000", "인천광역시", "인천")]
@@ -32,9 +32,9 @@ def fetch_csv(sess, code, name, frm, to):
         ("srhSggCd", ""), ("srhEmdCd", ""), ("srhRoadNm", ""), ("srhLoadCd", ""), ("srhHsmpCd", ""),
         ("srhArea", ""), ("srhFromAmount", ""), ("srhToAmount", ""),
     ]
-    for attempt in range(3):
+    for attempt in range(6):
         try:
-            r = sess.post(f"{BASE}/pt/xls/ptXlsCSVDown.do", data=data, timeout=300)
+            r = sess.post(f"{BASE}/pt/xls/ptXlsCSVDown.do", data=data, timeout=(20, 300))
             r.raise_for_status()
             for enc in ("euc-kr", "cp949", "utf-8"):
                 try:
@@ -45,8 +45,8 @@ def fetch_csv(sess, code, name, frm, to):
                     return text
             raise RuntimeError("CSV 형식을 읽지 못함")
         except Exception as e:  # noqa: BLE001
-            print(f"  {name} 재시도 {attempt + 1}/3: {e}")
-            time.sleep(10)
+            print(f"  {name} 재시도 {attempt + 1}/6: {e}")
+            time.sleep(30)
     raise RuntimeError(f"{name} 자료를 받지 못했습니다")
 
 
@@ -93,7 +93,7 @@ def main():
     to = today.isoformat()
     sess = requests.Session()
     sess.headers["User-Agent"] = "Mozilla/5.0 (sonpum data updater)"
-    sess.get(f"{BASE}/pt/xls/xls.do?mobileAt=", timeout=60)
+    with suppress(Exception): sess.get(f"{BASE}/pt/xls/xls.do?mobileAt=", timeout=(20, 60))
 
     groups = defaultdict(list)
     for code, name, short in SIDO:
